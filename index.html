@@ -207,6 +207,8 @@ button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 <div id="modal" hidden><div id="mcard"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+if(typeof THREE=='undefined'){document.getElementById('mlist').innerHTML='<p style="background:#111;color:#dcb840;padding:14px;border-radius:12px">Non riesco a caricare la grafica 3D. Controlla la connessione a internet e riapri il gioco.</p>';throw new Error('three mancante')}
+
 // ===== Motore strutturale (traliccio piano a nodi cerniera) =====
 const BAY=1.8, LVL=2.0, G=9.81, TUBE_KG=3.56, EA=9.5e7;
 const SPEC={
@@ -364,9 +366,9 @@ let M=null,mi=0,st=emptyState(),hist=[],tool='tube',sel=null,mode='menu',lastFai
 
 // ---------- three ----------
 const cv=$('#cv');
-const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
-R.setPixelRatio(Math.min(devicePixelRatio||1,2));
-R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.08;
+let R=null;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){R=null}
+if(R){R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.08;}
 const scene=new THREE.Scene();
 {const c=document.createElement('canvas');c.width=4;c.height=256;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#4f93d6');gr.addColorStop(.55,'#9fcbee');gr.addColorStop(1,'#e8eef0');g.fillStyle=gr;g.fillRect(0,0,4,256);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;scene.background=t}
 scene.fog=new THREE.Fog(0xdde8ee,55,150);
@@ -375,7 +377,7 @@ scene.add(new THREE.HemisphereLight(0xe4f2ff,0x8a7258,0.55));
 {const es=new THREE.Scene(),g2=new THREE.SphereGeometry(10,32,16),pos=g2.attributes.position,cols=[],top=new THREE.Color(0x7fb6e6),bot=new THREE.Color(0x7a6a55),hor=new THREE.Color(0xf4f6f7);
  for(let i=0;i<pos.count;i++){const y=pos.getY(i)/10,c=(y>0?top.clone():bot.clone()).lerp(hor,1-Math.min(1,Math.abs(y)*2.4));cols.push(c.r,c.g,c.b)}
  g2.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));es.add(new THREE.Mesh(g2,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide})));
- const pg=new THREE.PMREMGenerator(R);scene.environment=pg.fromScene(es,.04).texture;pg.dispose()}
+ if(R){const pg=new THREE.PMREMGenerator(R);scene.environment=pg.fromScene(es,.04).texture;pg.dispose()}}
 const sun=new THREE.DirectionalLight(0xfff0d8,1.05);sun.position.set(-10,22,20);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
 Object.assign(sun.shadow.camera,{left:-22,right:22,top:22,bottom:-22,near:1,far:90});sun.shadow.bias=-0.0006;scene.add(sun);
 
@@ -680,7 +682,7 @@ function updCam(){
  cam.position.set(T.x+d*Math.sin(yaw)*cp+(Math.random()-.5)*shake,T.y+d*Math.sin(pitch)+(Math.random()-.5)*shake,T.z+d*Math.cos(yaw)*cp);
  cam.lookAt(T);shake*=.9;
 }
-function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+function resize(){const w=innerWidth,h=innerHeight;if(R)R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
 
 // ---------- input ----------
@@ -796,6 +798,7 @@ function showMenu(){
 }
 $('#mlist').addEventListener('click',e=>{const b=e.target.closest('.mi');if(!b)return;if(b.dataset.i=='foto')photoSetup();else if(b.dataset.i=='proj')projList();else if(b.dataset.i=='cat')catalog();else load(+b.dataset.i)});
 function load(i,PM,stO,pj){
+ if(!R){modal(`<h2>Il 3D non parte</h2><p class="sub">Questo browser non ha la grafica 3D (WebGL) attiva, quindi non si può costruire il ponteggio. Prova con Safari o Chrome aggiornati. Il catalogo e i progetti funzionano lo stesso.</p><div class="btns"><button class="go" data-a="x">Ok</button></div>`);return}
  mi=PM?'foto':i;M=PM||MISSIONS[i];curPj=pj?{id:pj.id,name:pj.name,created:pj.created}:null;st=stO?JSON.parse(JSON.stringify(stO)):(store.get('d'+mi,null)||emptyState());hist=[];sel=null;lastFail=null;tool='tube';
  buildEnv();rebuild();frameCam();updSel();
  $('#menu').hidden=true;$('#top').hidden=$('#bot').hidden=false;$('#mName').textContent=pj?pj.name:PM?M.t:(i+1)+'. '+M.t;
@@ -1114,7 +1117,7 @@ function openPj(p){
 function backToBuild(){mode='build';ovl.visible=true;$('#bot').classList.remove('lock');$('#meter').hidden=true;rebuild();resetColors();hud()}
 
 let last=performance.now();
-function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(mode=='menu')return;tick(dt,now/1000);updCam();R.render(scene,cam)}
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(mode=='menu'||!R)return;tick(dt,now/1000);updCam();R.render(scene,cam)}
 window.vpBack=()=>{if(!$('#modal').hidden){$('#modal').hidden=true;if(mode=='result')backToBuild();return true}if(!$('#catv').hidden){$('#catv').hidden=true;return true}if(mode!='menu'){showMenu();return true}return false};
 showMenu();requestAnimationFrame(loop);
 }
