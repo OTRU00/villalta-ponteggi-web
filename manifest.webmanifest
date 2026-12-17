@@ -1,0 +1,15 @@
+{
+  "name": "Villalta Ponteggi 3D",
+  "short_name": "Villalta 3D",
+  "description": "Costruisci ponteggi e puntelli con i materiali Villalta e fai la prova di carico.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e5e5e5",
+  "theme_color": "#111111",
+  "lang": "it",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

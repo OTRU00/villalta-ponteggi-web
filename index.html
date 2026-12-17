@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Villalta Ponteggi 3D</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Villalta 3D">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta property="og:title" content="Villalta Ponteggi 3D">
+<meta property="og:description" content="Costruisci ponteggi e puntelli con i materiali Villalta e fai la prova di carico.">
+<meta property="og:image" content="https://otru00.github.io/villalta-ponteggi-web/anteprima.jpg">
+<meta property="og:type" content="website">
+
+<meta name="claude:search" content="Gioco 3D di costruzione per Villalta Srl in stile Bridge Builder: si monta un ponteggio edile davanti a una facciata con tubi e giunti FAV3, montanti, correnti, diagonali, basette, tavole metalliche e ancoraggi, restando nel budget. Poi si fa la prova di carico con i mattoni: i tubi si colorano dal verde al rosso e, se qualcosa cede, la struttura crolla. Cinque missioni di cantiere, dal muretto alla palazzina.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--or:#dcb840;--on:#111;--ink:#1b2126;--pan:light-dark(#ffffff,#1c2125);--pink:light-dark(#1b2126,#eef1f3);--mut:light-dark(#5b646b,#a5aeb5);--line:light-dark(#dfe3e6,#33393e);--chip:light-dark(#f1f3f4,#262c31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#a8d4f0;font:16px/1.45 Barlow,system-ui,sans-serif;color:var(--pink);overscroll-behavior:none}
+h1,h2,h3,b.t{font-family:'Barlow Condensed',Barlow,sans-serif;line-height:1.05;margin:0}
+button{font:600 15px Barlow,sans-serif;color:inherit;border:0;cursor:pointer;min-height:44px;border-radius:10px;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#menu{position:fixed;inset:0;z-index:30;background:#e5e5e5;color:#111;overflow-y:auto;padding-bottom:28px}
+#menu .mh{display:grid;justify-items:center;padding:max(10px,env(safe-area-inset-top)) 16px 0}
+#menu .mh img{width:min(260px,64vw);height:auto;display:block;margin-bottom:12px}
+#menu .flag{display:grid;grid-template-columns:3fr 1.4fr 3fr;gap:0;width:min(420px,86vw);height:8px;border-left:2px solid #dcb840;border-right:2px solid #dcb840;margin:4px 0 16px}
+#menu .flag i{display:block}#menu .flag i:nth-child(1){background:#64d73e}#menu .flag i:nth-child(2){background:#fff;border-inline:2px solid #dcb840}#menu .flag i:nth-child(3){background:#b52817}
+#menu .hero{background:#111;color:#fff;padding:20px 16px 0}
+#menu .hero .w{max-width:880px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:end}
+#menu h1{font-size:clamp(40px,11vw,64px);font-weight:800;color:#dcb840;margin:0 0 8px}
+#menu .hero p{margin:0 0 18px;max-width:30em;font-size:17px;color:#e7e7e7}
+#menu .hero .kw{font:700 15px 'Barlow Condensed',sans-serif;color:#dcb840;margin:0 0 6px}
+#menu svg.il{width:100%;height:auto;display:block}
+#menu .in{max-width:880px;margin:0 auto;padding:18px 16px 0;display:grid;gap:12px}
+#mlist{display:grid;gap:10px}
+.mi{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;color:#111;text-align:left;padding:10px 14px;border-radius:14px;border:2px solid #111;box-shadow:0 3px 0 #111}
+.mi .n{display:grid;place-items:center}.mi .n svg{width:46px;height:46px}
+.mi b{font:700 21px 'Barlow Condensed',sans-serif;display:block}
+.mi small{color:#555;font-size:14px}
+.st{font-size:20px;letter-spacing:1px;color:#cfcfcf;white-space:nowrap}.st i{font-style:normal;color:#dcb840}
+.mi.foto{background:#111;color:#fff}.mi.foto small{color:#cfcfcf}
+#menu .sec{font:800 22px 'Barlow Condensed',sans-serif;margin:8px 0 0;display:flex;align-items:center;gap:10px}
+#menu .sec::after{content:"";flex:1;height:3px;background:linear-gradient(90deg,#64d73e 0 40%,#fff 40% 60%,#b52817 60%)}
+#menu .note{font-size:13px;color:#555;margin:6px 0 0}
+@media(max-width:600px){#menu .hero .w{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
+<div id="menu">
+ <header class="mh"><img src="logo.jpg" alt="Villalta Srl, since 1967 · Ponteggi Fav3 · Puntelli · Tubo&amp;Giunto"></header>
+ <section class="hero"><div class="w">
+  <div>
+   <p class="kw">PONTEGGI FAV3 · PUNTELLI · TUBO&amp;GIUNTO</p>
+   <h1>Ponteggi in prova</h1>
+   <p>Monta ponteggi e puntelli con i materiali Villalta, resta nel budget e lancia la prova di carico. Se regge, il cantiere parte. Se no, viene giù tutto.</p>
+  </div>
+  <svg class="il" viewBox="0 0 400 230" aria-hidden="true">
+   <rect x="0" y="12" width="128" height="208" fill="#2a2a2a"/>
+   <g fill="#3d3d3d"><rect x="18" y="34" width="30" height="40"/><rect x="74" y="34" width="30" height="40"/><rect x="18" y="112" width="30" height="40"/><rect x="74" y="112" width="30" height="40"/></g>
+   <g stroke="#cfd5da" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M140 220V30M196 220V30M252 220V30"/><path d="M140 150H252M140 82H252M140 30H252"/>
+    <path d="M140 220L196 150M196 150L252 82M140 82L196 30"/>
+   </g>
+   <g fill="#8a5a2b"><rect x="136" y="139" width="120" height="8"/><rect x="136" y="71" width="120" height="8"/></g>
+   <g fill="#dcb840" stroke="#111" stroke-width="1.5"><rect x="134" y="144" width="12" height="12"/><rect x="190" y="144" width="12" height="12"/><rect x="246" y="144" width="12" height="12"/><rect x="134" y="76" width="12" height="12"/><rect x="190" y="76" width="12" height="12"/><rect x="246" y="76" width="12" height="12"/></g>
+   <g fill="#b9c0c6"><rect x="132" y="216" width="16" height="4"/><rect x="188" y="216" width="16" height="4"/><rect x="244" y="216" width="16" height="4"/></g>
+   <rect x="278" y="96" width="118" height="16" fill="#9a9a9a"/><rect x="278" y="112" width="118" height="10" fill="#dcb840"/>
+   <g>
+    <g transform="translate(292 0)"><rect x="-5" y="160" width="10" height="58" fill="#7a4a3e"/><rect x="-3.5" y="122" width="7" height="42" fill="#9b6656"/><rect x="-8" y="156" width="16" height="7" fill="#dcb840"/><rect x="-11" y="216" width="22" height="4" fill="#7a4a3e"/><rect x="-11" y="120" width="22" height="4" fill="#7a4a3e"/></g>
+    <g transform="translate(337 0)"><rect x="-5" y="160" width="10" height="58" fill="#7a4a3e"/><rect x="-3.5" y="122" width="7" height="42" fill="#9b6656"/><rect x="-8" y="156" width="16" height="7" fill="#dcb840"/><rect x="-11" y="216" width="22" height="4" fill="#7a4a3e"/><rect x="-11" y="120" width="22" height="4" fill="#7a4a3e"/></g>
+    <g transform="translate(382 0)"><rect x="-5" y="160" width="10" height="58" fill="#7a4a3e"/><rect x="-3.5" y="122" width="7" height="42" fill="#9b6656"/><rect x="-8" y="156" width="16" height="7" fill="#dcb840"/><rect x="-11" y="216" width="22" height="4" fill="#7a4a3e"/><rect x="-11" y="120" width="22" height="4" fill="#7a4a3e"/></g>
+   </g>
+   <rect x="0" y="220" width="400" height="10" fill="#dcb840"/>
+  </svg>
+ </div></section>
+ <div class="in">
+  <div id="mlist"></div>
+  <p class="note">È un gioco: le portate sono semplificate per il divertimento e non valgono come calcolo di un ponteggio vero.</p>
+ </div>
+</div>
+
+<style>
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#top{position:fixed;left:0;right:0;top:0;z-index:5;padding:max(8px,env(safe-area-inset-top)) 10px 8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;pointer-events:none}
+#top>*{pointer-events:auto}
+.pill{background:var(--pan);box-shadow:0 2px 10px rgba(0,0,0,.18);padding:0 14px}
+#ttl{background:var(--pan);border-radius:12px;padding:6px 12px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+#ttl b{font:700 19px 'Barlow Condensed',sans-serif;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cost{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+#cost strong{color:var(--pink);font-weight:600;white-space:nowrap}
+#cost i{flex:1;height:7px;border-radius:9px;background:var(--chip);overflow:hidden;display:block}
+#cost i b{display:block;height:100%;width:0;background:#2fae5b;border-radius:9px;transition:width .2s}
+#cost.over strong{color:#d8342a}#cost.over i b{background:#d8342a}
+#meter{position:fixed;left:50%;top:calc(max(8px,env(safe-area-inset-top)) + 70px);transform:translateX(-50%);z-index:5;background:var(--pan);border-radius:14px;padding:10px 16px;box-shadow:0 4px 18px rgba(0,0,0,.22);width:min(330px,88vw);text-align:center}
+#meter b.t{font-size:30px;display:block}
+#meter i{display:block;height:10px;border-radius:9px;background:linear-gradient(90deg,#2fae5b,#f2c230 60%,#e23b2e);margin:6px 0 4px;position:relative}
+#meter i b{position:absolute;top:-4px;width:4px;height:18px;background:var(--pink);border-radius:3px;left:0}
+#meter small{color:var(--mut);font-size:13px}
+</style>
+<canvas id="cv"></canvas>
+<div id="top" hidden>
+ <button class="pill" id="bMenu">Missioni</button>
+ <div id="ttl"><b id="mName">Missione</b><div id="cost"><strong id="costT">€0 / €0</strong><i><b id="costBar"></b></i></div></div>
+ <button class="pill" id="bBrief">Obiettivo</button>
+</div>
+<div id="meter" hidden><small>Prova di carico</small><b class="t" id="mPct">0%</b><i><b id="mBar"></b></i><small>Verde: poco sforzo · rosso: al limite</small></div>
+
+<style>
+#bot{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--pan);border-radius:18px 18px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.16);padding:8px 10px max(10px,env(safe-area-inset-bottom))}
+#tinfo{margin:2px 4px 8px;font-size:14px;color:var(--mut);min-height:2.9em}
+#tinfo b{color:var(--pink)}
+#tools{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px;scrollbar-width:none}
+#tools::-webkit-scrollbar{display:none}
+.tl{flex:none;width:76px;min-height:66px;background:var(--chip);display:grid;justify-items:center;align-content:center;gap:3px;font-size:12px;line-height:1.1;padding:6px 4px;border:2px solid transparent;scroll-snap-align:start}
+.tl svg{width:34px;height:24px}
+.tl.on{border-color:#111;background:light-dark(#fbf1d2,#3a3320)}
+#bot .row{display:grid;grid-template-columns:auto auto auto auto minmax(0,1fr);gap:6px;margin-top:8px}
+#bot .row button{background:var(--chip);padding:0 10px}
+#bot .row .go{background:var(--or);color:var(--on);font:700 19px 'Barlow Condensed',sans-serif}
+#bot.lock{opacity:.45;pointer-events:none}
+#toast{position:fixed;left:50%;bottom:210px;transform:translateX(-50%) translateY(10px);z-index:8;background:#1b2126;color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;max-width:min(92vw,440px);text-align:center;opacity:0;transition:.25s;pointer-events:none}
+#toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+<div id="bot" hidden>
+ <p id="tinfo"></p>
+ <div id="tools"></div>
+ <div class="row"><button id="bUndo">Annulla</button><button id="bClear">Svuota</button><button id="bView">Vista</button><button id="bSave">Salva</button><button id="bTest" class="go">Prova di carico</button></div>
+</div>
+<div id="toast"></div>
+<style>
+#catv{position:fixed;inset:0;z-index:36;background:#e5e5e5;color:#111;overflow-y:auto}
+#catv .ch{position:sticky;top:0;z-index:2;background:#e5e5e5;padding:max(8px,env(safe-area-inset-top)) 14px 8px;border-bottom:3px solid #111}
+#catv .ch .r1{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:10px;align-items:center;max-width:1000px;margin:0 auto}
+#catv .ch img{width:52px;height:52px;object-fit:cover;object-position:50% 18%;border-radius:10px}
+#catBack{background:#111;color:#dcb840;padding:0 14px;font:700 17px 'Barlow Condensed',sans-serif}
+#catv h2{font:800 clamp(26px,7vw,40px) 'Barlow Condensed',sans-serif;margin:0}
+#catv .r2{max-width:1000px;margin:8px auto 0;display:grid;gap:8px}
+#catQ{width:100%;min-height:46px;border:2px solid #111;border-radius:12px;padding:0 12px;font:16px Barlow,sans-serif;background:#fff;color:#111}
+#catChips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}#catChips::-webkit-scrollbar{display:none}
+.chip{flex:none;background:#fff;border:2px solid #111;border-radius:20px;padding:0 14px;min-height:40px;font-size:14px;color:#111}.chip.on{background:#dcb840}
+#catv .bd{max-width:1000px;margin:0 auto;padding:12px 14px 30px}
+#catN{font-size:14px;color:#555;margin:0 0 8px}
+#catG{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+.pc{display:grid;grid-template-rows:auto 1fr;background:#fff;border:2px solid #111;border-radius:14px;overflow:hidden;padding:0;text-align:left;box-shadow:0 3px 0 #111;color:#111}
+.pc img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#fff;display:block;border-bottom:2px solid #111}
+.pc .pt{display:grid;gap:3px;padding:8px 10px 10px;align-content:start}.pc b{font:700 18px/1.05 'Barlow Condensed',sans-serif}.pc small{font-size:13px;color:#555;line-height:1.3}
+.pc em{font-style:normal;justify-self:start;background:#dcb840;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:600;margin-top:2px}
+#catv .none{grid-column:1/-1;color:#555}
+#mcard .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:-4px -4px 0;border-radius:12px}
+#mcard .gal img{flex:none;width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:12px;scroll-snap-align:center;border:2px solid #111}
+#mcard .gdots{font-size:13px;color:var(--mut);margin:4px 0 0;text-align:center}
+#mcard .spl{list-style:disc;padding-left:20px;display:block}#mcard .spl li{background:none;padding:2px 0;font-size:15px}
+#catv .lst{background:#111;color:#dcb840;border-radius:10px;padding:8px 12px;font-size:14px;margin:0 0 10px}
+.pc .pr{font:700 17px 'Barlow Condensed',sans-serif;color:#111}.pc .pr i{font:400 12px Barlow,sans-serif;color:#555;font-style:normal}.pc .pr.ask{font:600 13px Barlow,sans-serif;color:#8a6a00}
+#mcard .prb{margin:10px 0}#mcard .prb .kv{margin:0 0 8px}#mcard .prb .kv span{display:block;font-size:13px;color:var(--mut)}
+#mcard .ask2{background:var(--chip);border-radius:10px;padding:10px 12px;margin:0 0 8px;font-size:15px}
+#mcard .edp{background:var(--chip);padding:0 14px;border:2px solid var(--line)}
+#mcard .lnk{color:light-dark(#7a5d00,#dcb840);font-weight:600}
+</style>
+<div id="catv" hidden>
+ <div class="ch"><div class="r1"><button id="catBack">‹ Indietro</button><img src="logo.jpg" alt="Villalta Srl"><h2>Catalogo Villalta</h2></div>
+  <div class="r2"><input id="catQ" type="search" placeholder="Cerca: puntello, tavola, giunto…" aria-label="Cerca nel catalogo"><div id="catChips"></div></div></div>
+ <div class="bd"><p id="catLst" class="lst">Carico il listino…</p><p id="catN"></p><div id="catG"></div><p class="note" style="font-size:13px;color:#555;margin-top:14px">Foto e dati dal sito villaltasrl.it.</p></div>
+</div>
+
+
+<style>
+#modal{position:fixed;inset:0;z-index:40;background:rgba(15,20,24,.45);display:grid;place-items:center;padding:16px}
+#mcard{background:var(--pan);border-radius:18px;max-width:440px;width:100%;max-height:88vh;overflow-y:auto;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+#mcard h2{font-size:34px;font-weight:800}
+#mcard .sub{color:var(--mut);margin:4px 0 12px}
+#mcard ul{margin:0 0 12px;padding:0;list-style:none;display:grid;gap:6px}
+#mcard li{background:var(--chip);border-radius:10px;padding:8px 12px;font-size:15px}
+#mcard li b{font-weight:600}
+#mcard .hint{border-left:4px solid var(--or);padding:2px 0 2px 12px;margin:0 0 14px;font-size:15px}
+#mcard .ctl{font-size:13px;color:var(--mut);margin:0 0 14px}
+#mcard .btns{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+#mcard .btns button{background:var(--chip);padding:0 14px}
+#mcard .btns .go{background:var(--or);color:var(--on);font:700 19px 'Barlow Condensed',sans-serif}
+#mcard .big{font-size:44px;letter-spacing:3px;color:#d6d9dc;margin:4px 0}#mcard .big i{font-style:normal;color:#f2a91c}
+#mcard .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 14px}
+#mcard .kv div{background:var(--chip);border-radius:10px;padding:8px 12px}
+#mcard .kv small{display:block;color:var(--mut);font-size:13px}
+#mcard .kv b{font:700 24px 'Barlow Condensed',sans-serif}
+#mcard .pbtn{display:grid;place-items:center;min-height:48px;border-radius:10px;background:var(--or);color:var(--on);font:700 18px 'Barlow Condensed',sans-serif;cursor:pointer;text-align:center}
+#mcard .rg{display:block;margin:0 0 10px;font-size:15px}#mcard .rg input,#mcard .rg select{display:block;width:100%;margin-top:4px;min-height:44px;font:16px Barlow,sans-serif;accent-color:var(--or)}#mcard .rg select{border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--chip);color:inherit}
+.mi.foto{background:#1b2126;color:#fff}.mi.foto small{color:#c9d0d5}
+#mcard .ch{font-size:22px;margin:14px 0 8px}#mcard .cd{color:var(--mut);font-size:14px}#mcard li a{color:light-dark(#8a6a00,#dcb840);font-size:14px}
+#mcard .tag{background:var(--or);color:var(--on);border-radius:6px;padding:1px 7px;font-size:12px;white-space:nowrap}
+#mcard input.ren,#mcard .rg input:not([type]){border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--chip);color:inherit;width:100%;min-height:44px;font:16px Barlow,sans-serif}
+.pj{background:var(--chip);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:grid;gap:8px}.pj b{display:block;font-size:16px}.pj small{color:var(--mut);font-size:13px}
+.pjb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.pjb button{background:var(--pan);padding:0 6px;font-size:14px}.pjb .go{background:var(--or);color:var(--on)}.pjb .warn{background:#d8342a;color:#fff}
+#mcard .why{background:light-dark(#fdecea,#3b2321);border-radius:10px;padding:10px 12px;margin:10px 0 14px}
+</style>
+<div id="modal" hidden><div id="mcard"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ===== Motore strutturale (traliccio piano a nodi cerniera) =====
+const BAY=1.8, LVL=2.0, G=9.81, TUBE_KG=3.56, EA=9.5e7;
+const SPEC={
+  mont:{n:'Montante',cost:[22,34],cc:[1400,2800],ct:[1400,2800]},
+  corr:{n:'Corrente',cost:[12,20],cc:[320,640],ct:[380,760]},
+  diag:{n:'Diagonale',cost:[14,24],cc:[260,520],ct:[340,680]}
+};
+const DECK=[{n:'Tavola da ponte in legno',cost:18,cap:400,kg:22},{n:'Tavola metallica',cost:34,cap:900,kg:19}];
+const TIE_COST=10, BASE_COST=8;
+
+function nk(x,y){return x+','+y}
+function mkey(a,b){if(a[0]>b[0]||(a[0]==b[0]&&a[1]>b[1])){const t=a;a=b;b=t}return nk(a[0],a[1])+'_'+nk(b[0],b[1])}
+function kindOf(a,b){const dx=b[0]-a[0],dy=b[1]-a[1];return dx==0?'mont':dy==0?'corr':'diag'}
+function mlen(m){return Math.hypot((m.b[0]-m.a[0])*BAY,(m.b[1]-m.a[1])*LVL)}
+function emptyState(){return {mem:{},deck:{},tie:{}}}
+function cloneState(s){return JSON.parse(JSON.stringify(s))}
+
+function baseNodes(st){const s=new Set();for(const k in st.mem){const m=st.mem[k];for(const p of [m.a,m.b])if(p[1]==0)s.add(p[0])}return s}
+function montNodes(st){const s=new Set();for(const k in st.mem){const m=st.mem[k];if(kindOf(m.a,m.b)=='mont'){s.add(nk(...m.a));s.add(nk(...m.b))}}return s}
+
+function costOf(st){
+  let c=0;
+  for(const k in st.mem){const m=st.mem[k];c+=SPEC[kindOf(m.a,m.b)].cost[m.h?1:0]}
+  for(const k in st.deck)c+=DECK[st.deck[k]].cost;
+  c+=Object.keys(st.tie).length*TIE_COST;
+  c+=baseNodes(st).size*BASE_COST;
+  return c;
+}
+
+function isReq(M,i,j){return M.req.some(r=>r[0]==i&&r[1]==j)}
+function deckLoadKg(M,i,j){let kg=isReq(M,i,j)?M.load:0;if(M.pallet&&M.pallet.i==i&&M.pallet.j==j)kg+=M.pallet.kg;return kg}
+
+// controllo ancoraggi (ribaltamento)
+function tieCheck(st){
+  const h={};
+  for(const k in st.mem){const m=st.mem[k];if(kindOf(m.a,m.b)!='mont')continue;const x=m.a[0],y=Math.max(m.a[1],m.b[1]);h[x]=Math.max(h[x]||0,y)}
+  const ties=Object.keys(st.tie).map(k=>k.split(',').map(Number));
+  const bad=[];
+  for(const xs in h){
+    const x=+xs,hc=h[x];if(hc<2)continue;
+    const lv=[...new Set(ties.filter(t=>Math.abs(t[0]-x)<=1&&t[1]<=hc).map(t=>t[1]))].sort((a,b)=>a-b);
+    const an=[0,...lv];let ok=true;
+    for(let i=1;i<an.length;i++)if(an[i]-an[i-1]>2)ok=false;
+    if(hc-an[an.length-1]>1)ok=false;
+    if(!ok)bad.push(x);
+  }
+  return bad;
+}
+
+function solve(st,M,memKeys){
+  const keys=memKeys||Object.keys(st.mem);
+  const idx={},nodes=[];
+  for(const k of keys){const m=st.mem[k];for(const p of [m.a,m.b]){const q=nk(...p);if(!(q in idx)){idx[q]=nodes.length;nodes.push(p)}}}
+  const n=nodes.length,D=2*n;
+  if(!n)return {N:{},u:[],nodes,idx,mech:false,unstable:new Set()};
+  const K=new Float64Array(D*D),F=new Float64Array(D);
+  const mont=new Set();
+  for(const k of keys){
+    const m=st.mem[k],L=mlen(m),c=(m.b[0]-m.a[0])*BAY/L,s=(m.b[1]-m.a[1])*LVL/L,kk=EA*(m.h?1.3:1)/L;
+    const ia=idx[nk(...m.a)],ib=idx[nk(...m.b)],d=[2*ia,2*ia+1,2*ib,2*ib+1],v=[-c,-s,c,s];
+    for(let i=0;i<4;i++)for(let j=0;j<4;j++)K[d[i]*D+d[j]]+=kk*v[i]*v[j];
+    const w=L*TUBE_KG*(m.h?1.4:1)*G/2;F[2*ia+1]-=w;F[2*ib+1]-=w;
+    if(kindOf(m.a,m.b)=='mont'){mont.add(ia);mont.add(ib)}
+  }
+  for(const dk in st.deck){
+    const [i,j]=dk.split(',').map(Number);
+    const kg=DECK[st.deck[dk]].kg+deckLoadKg(M,i,j),f=kg*G/4;
+    for(const x of [i,i+1]){const q=nk(x,j);if(q in idx)F[2*idx[q]+1]-=f}
+  }
+  for(let i=0;i<n;i++){F[2*i]+=0.025*Math.abs(F[2*i+1])+(mont.has(i)?M.wind:0)+20;K[(2*i)*D+2*i]+=1;K[(2*i+1)*D+2*i+1]+=1}
+  for(let i=0;i<n;i++)if(nodes[i][1]==0)for(const d of [2*i,2*i+1]){for(let j=0;j<D;j++){K[d*D+j]=0;K[j*D+d]=0}K[d*D+d]=1;F[d]=0}
+  // Gauss con pivot
+  const A=K,b=F;
+  for(let c=0;c<D;c++){
+    let p=c,mx=Math.abs(A[c*D+c]);for(let r=c+1;r<D;r++){const v=Math.abs(A[r*D+c]);if(v>mx){mx=v;p=r}}
+    if(p!=c){for(let j=0;j<D;j++){const t=A[c*D+j];A[c*D+j]=A[p*D+j];A[p*D+j]=t}const t=b[c];b[c]=b[p];b[p]=t}
+    const pv=A[c*D+c];
+    for(let r=c+1;r<D;r++){const f=A[r*D+c]/pv;if(!f)continue;for(let j=c;j<D;j++)A[r*D+j]-=f*A[c*D+j];b[r]-=f*b[c]}
+  }
+  const u=new Float64Array(D);
+  for(let r=D-1;r>=0;r--){let s=b[r];for(let j=r+1;j<D;j++)s-=A[r*D+j]*u[j];u[r]=s/A[r*D+r]}
+  const unstable=new Set();let mech=false;
+  for(let i=0;i<n;i++)if(Math.hypot(u[2*i],u[2*i+1])>0.05){mech=true;unstable.add(nk(...nodes[i]))}
+  const N={};
+  for(const k of keys){
+    const m=st.mem[k],L=mlen(m),c=(m.b[0]-m.a[0])*BAY/L,s=(m.b[1]-m.a[1])*LVL/L,kk=EA*(m.h?1.3:1)/L;
+    const ia=idx[nk(...m.a)],ib=idx[nk(...m.b)];
+    N[k]=kk*((u[2*ib]-u[2*ia])*c+(u[2*ib+1]-u[2*ia+1])*s);
+  }
+  return {N,u,nodes,idx,mech,unstable};
+}
+
+function utilOf(st,k,Nn){const m=st.mem[k],sp=SPEC[kindOf(m.a,m.b)],kgf=Nn/G;return kgf>0?kgf/sp.ct[m.h?1:0]:-kgf/sp.cc[m.h?1:0]}
+
+function analyze(st,M){
+  const r=solve(st,M);
+  const util={};let maxU=0,worst=null;
+  for(const k in r.N){const u=utilOf(st,k,r.N[k]);util[k]=u;if(u>maxU){maxU=u;worst=k}}
+  const plank={};let maxP=0,worstP=null;
+  for(const dk in st.deck){const [i,j]=dk.split(',').map(Number);const p=deckLoadKg(M,i,j)/DECK[st.deck[dk]].cap;plank[dk]=p;if(p>maxP){maxP=p;worstP=dk}}
+  return {...r,util,maxU,worst,plank,maxP,worstP,tieBad:tieCheck(st)};
+}
+
+// crollo a cascata al carico pieno
+function cascade(st,M){
+  let keys=Object.keys(st.mem);const broken=[];let r;
+  for(let it=0;it<15;it++){
+    r=solve(st,M,keys);if(r.mech)break;
+    const over=keys.filter(k=>utilOf(st,k,r.N[k])>1);
+    if(!over.length)break;
+    broken.push(...over);keys=keys.filter(k=>!over.includes(k));
+  }
+  return {broken,keys,mech:r?r.mech:false};
+}
+
+// esito della prova: primo cedimento
+function testPlan(st,M){
+  const a=analyze(st,M);
+  const ev=[];
+  if(a.tieBad.length)ev.push({f:0.35,type:'tip',msg:'Il ponteggio si ribalta: mancano ancoraggi alla facciata (colonna '+(a.tieBad[0]+1)+').'});
+  if(a.mech)ev.push({f:0.06,type:'mech',msg:'Struttura labile: ondeggia e crolla. Servono diagonali (almeno una per ogni piano) e correnti a ogni livello.'});
+  if(a.maxU>1)ev.push({f:1/a.maxU,type:'mem',msg:memMsg(st,a.worst,a.N[a.worst])});
+  if(a.maxP>1)ev.push({f:1/a.maxP,type:'plank',msg:'Si spezza la '+DECK[st.deck[a.worstP]].n.toLowerCase()+' (portata '+DECK[st.deck[a.worstP]].cap+' kg) sotto '+deckLoadKg(M,...a.worstP.split(',').map(Number))+' kg.',deck:a.worstP});
+  ev.sort((x,y)=>x.f-y.f);
+  return {a,ev:ev[0]||null};
+}
+function memMsg(st,k,Nn){
+  const m=st.mem[k],kd=kindOf(m.a,m.b),sp=SPEC[kd],kgf=Math.abs(Nn/G),t=Nn>0;
+  const cap=(t?sp.ct:sp.cc)[m.h?1:0];
+  const f=kd=='diag',dg=m.h?' (doppio giunto)':'';
+  const pos=' (campata '+(Math.min(m.a[0],m.b[0])+1)+', livello '+Math.max(m.a[1],m.b[1])+'): ';
+  return (kd=='mont'?'Cede un montante'+dg:'Slitta il giunto FAV3 su '+(f?'una diagonale':'un corrente')+dg)+pos+(t?'trazione':'compressione')+' '+Math.round(kgf)+' kg su '+cap+' kg.';
+}
+
+
+{
+const $=s=>document.querySelector(s);
+const lv=(j,a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push([i,j]);return r};
+const MISSIONS=[
+ {t:'Il primo ponteggio',p:'Muretto di cinta',C:3,L:1,req:lv(1,0,2),load:150,wind:120,pallet:null,ng:[],budget:270,
+  hint:'Tocca un nodo e poi un nodo vicino: monti un tubo Ø48,3 con i giunti FAV3. Verticale = montante, orizzontale = corrente, obliquo = diagonale. A terra vanno le basette regolabili, sui correnti le tavole. Senza almeno una diagonale il ponteggio ondeggia e crolla.'},
+ {t:'Facciata della villetta',p:'Rifacimento intonaco',C:4,L:2,req:lv(2,0,3),load:250,wind:200,pallet:null,ng:[],budget:600,
+  hint:'Oltre i 2 metri servono gli ancoraggi alla facciata (gancio assiale e tubo di ancoraggio): uno copre la sua colonna e quelle accanto. Metti i correnti a ogni livello e almeno una diagonale per piano. Il vento spinge: guarda quale tubo diventa rosso.'},
+ {t:'Il bancale di mattoni',p:'Muratura del sottotetto',C:4,L:2,req:lv(2,0,3),load:200,wind:220,pallet:{i:1,j:2,kg:650},ng:[],budget:630,
+  hint:'Sulla campata 2 la gru appoggia un bancale da 650 kg. La tavola da ponte in legno regge 400 kg, la tavola metallica 900 kg.'},
+ {t:'Il passo carraio',p:'Ingresso del condominio',C:5,L:2,req:lv(2,0,4),load:300,wind:150,pallet:null,ng:[2,3],budget:700,
+  hint:'Sotto le campate 2, 3 e 4 passano le auto: lì non si appoggia niente a terra. È il classico passo carraio: tra il livello 1 e il 2 costruisci con tubi e giunti una trave tralicciata di correnti e diagonali, proprio come un ponte.'},
+ {t:'La palazzina',p:'Facciata di 8 metri',C:5,L:4,req:[...lv(2,0,4),...lv(4,0,4)],load:300,wind:260,pallet:null,ng:[],budget:1450,
+  hint:'Due impalcati di lavoro e vento forte. Le diagonali in basso prendono tutta la spinta: usa il doppio giunto FAV3 dove serve, senza sprecare budget.'}
+];
+const store={get(k,d){try{const v=localStorage.getItem('vp1_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('vp1_'+k,JSON.stringify(v))}catch(e){}}};
+const eur=n=>'€'+n.toLocaleString('it-IT');
+
+let M=null,mi=0,st=emptyState(),hist=[],tool='tube',sel=null,mode='menu',lastFail=null,plan=null;
+
+// ---------- three ----------
+const cv=$('#cv');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.08;
+const scene=new THREE.Scene();
+{const c=document.createElement('canvas');c.width=4;c.height=256;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#4f93d6');gr.addColorStop(.55,'#9fcbee');gr.addColorStop(1,'#e8eef0');g.fillStyle=gr;g.fillRect(0,0,4,256);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;scene.background=t}
+scene.fog=new THREE.Fog(0xdde8ee,55,150);
+const cam=new THREE.PerspectiveCamera(45,1,0.1,300);
+scene.add(new THREE.HemisphereLight(0xe4f2ff,0x8a7258,0.55));
+{const es=new THREE.Scene(),g2=new THREE.SphereGeometry(10,32,16),pos=g2.attributes.position,cols=[],top=new THREE.Color(0x7fb6e6),bot=new THREE.Color(0x7a6a55),hor=new THREE.Color(0xf4f6f7);
+ for(let i=0;i<pos.count;i++){const y=pos.getY(i)/10,c=(y>0?top.clone():bot.clone()).lerp(hor,1-Math.min(1,Math.abs(y)*2.4));cols.push(c.r,c.g,c.b)}
+ g2.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));es.add(new THREE.Mesh(g2,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide})));
+ const pg=new THREE.PMREMGenerator(R);scene.environment=pg.fromScene(es,.04).texture;pg.dispose()}
+const sun=new THREE.DirectionalLight(0xfff0d8,1.05);sun.position.set(-10,22,20);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-22,right:22,top:22,bottom:-22,near:1,far:90});sun.shadow.bias=-0.0006;scene.add(sun);
+
+function ctex(w,h,draw,rep){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1])}return t}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const TX={
+ wood:ctex(256,64,(g,w,h)=>{g.fillStyle='#c48b4f';g.fillRect(0,0,w,h);for(let i=0;i<40;i++){g.strokeStyle=`rgba(90,50,20,${rnd(.08,.25)})`;g.lineWidth=rnd(1,3);const y=rnd(0,h);g.beginPath();g.moveTo(0,y);g.bezierCurveTo(w*.3,y+rnd(-6,6),w*.7,y+rnd(-6,6),w,y+rnd(-4,4));g.stroke()}g.fillStyle='rgba(60,30,10,.5)';g.fillRect(0,0,w,3);g.fillRect(0,h-3,w,3)}),
+ steel:ctex(256,128,(g,w,h)=>{g.fillStyle='#9ea7ae';g.fillRect(0,0,w,h);g.fillStyle='#5d666c';for(let x=10;x<w;x+=16)for(let y=12;y<h;y+=16){g.beginPath();g.ellipse(x,y,5,3,0,0,7);g.fill()}g.fillStyle='rgba(255,255,255,.25)';g.fillRect(0,0,w,4)}),
+ brick:ctex(128,128,(g,w,h)=>{g.fillStyle='#d8cfc2';g.fillRect(0,0,w,h);for(let r=0;r<8;r++)for(let c=-1;c<4;c++){g.fillStyle=`hsl(${rnd(8,16)},${rnd(50,62)}%,${rnd(36,44)}%)`;g.fillRect(c*36+(r%2)*18+2,r*16+2,32,12)}},[1,1]),
+ soil:ctex(256,256,(g,w,h)=>{g.fillStyle='#a88d68';g.fillRect(0,0,w,h);for(let i=0;i<2500;i++){g.fillStyle=`rgba(${rnd(60,140)|0},${rnd(50,110)|0},${rnd(30,80)|0},${rnd(.1,.35)})`;g.fillRect(rnd(0,w),rnd(0,h),rnd(1,3),rnd(1,3))}},[40,40]),
+ conc:ctex(256,256,(g,w,h)=>{g.fillStyle='#c9c5bc';g.fillRect(0,0,w,h);for(let i=0;i<1500;i++){g.fillStyle=`rgba(0,0,0,${rnd(.03,.09)})`;g.fillRect(rnd(0,w),rnd(0,h),2,2)}g.strokeStyle='rgba(0,0,0,.15)';g.lineWidth=2;g.strokeRect(0,0,w,h)},[6,1]),
+ hazard:ctex(256,64,(g,w,h)=>{g.fillStyle='#f2c230';g.fillRect(0,0,w,h);g.fillStyle='#1b2126';for(let x=-64;x<w+64;x+=40){g.beginPath();g.moveTo(x,h);g.lineTo(x+20,h);g.lineTo(x+52,0);g.lineTo(x+32,0);g.fill()}},[3,1]),
+ zinc:ctex(128,256,(g,w,h)=>{g.fillStyle='#c7ced4';g.fillRect(0,0,w,h);for(let i=0;i<110;i++){g.fillStyle=`rgba(${rnd(150,235)|0},${rnd(158,238)|0},${rnd(168,244)|0},.5)`;const x=rnd(0,w),y=rnd(0,h),r=rnd(5,16);g.beginPath();for(let k=0;k<6;k++){const a=k/6*6.283+rnd(-.3,.3),q=r*rnd(.6,1.1);g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}g.fill()}},[1,3]),
+ thread:ctex(16,64,(g,w,h)=>{for(let y=0;y<h;y+=4){g.fillStyle='#8c949a';g.fillRect(0,y,w,2);g.fillStyle='#5a6166';g.fillRect(0,y+2,w,2)}},[1,10]),
+ plaster:ctex(256,256,(g,w,h)=>{g.fillStyle='#ecdcc2';g.fillRect(0,0,w,h);for(let i=0;i<1800;i++){g.fillStyle=`rgba(120,90,50,${rnd(.02,.06)})`;g.fillRect(rnd(0,w),rnd(0,h),2,2)}},[4,4])
+};
+const std=(o)=>new THREE.MeshStandardMaterial(o);
+const MAT={
+ tube:std({map:TX.zinc,metalness:.72,roughness:.32}),heavy:std({map:TX.zinc,color:0xf0c040,metalness:.55,roughness:.36}),zinc:std({map:TX.zinc,metalness:.72,roughness:.32}),cp:std({color:0x8e979e,metalness:.65,roughness:.42}),thr:std({map:TX.thread,metalness:.6,roughness:.4}),
+ wood:std({map:TX.wood,roughness:.8}),steel:std({map:TX.steel,metalness:.5,roughness:.5}),brick:std({map:TX.brick,roughness:.9}),
+ dark:std({color:0x3b4247,metalness:.4,roughness:.5}),plaster:std({map:TX.plaster,roughness:.95}),win:std({color:0x33414d,metalness:.3,roughness:.25}),
+ frame:std({color:0xf5f1ea,roughness:.7}),cornice:std({color:0xb96b44,roughness:.8}),soil:std({map:TX.soil,roughness:1}),conc:std({map:TX.conc,roughness:.95}),
+ hazard:std({map:TX.hazard,roughness:.8}),stone:std({color:0xd9d2c4,roughness:.9}),shut:std({color:0x3f6b4a,roughness:.7}),
+ tiles:std({map:ctex(256,256,(g,w,h)=>{g.fillStyle='#a9482c';g.fillRect(0,0,w,h);for(let r=0;r<8;r++)for(let c=0;c<8;c++){const x=c*32+(r%2)*16,y=r*32;const gr=g.createLinearGradient(x,0,x+32,0);gr.addColorStop(0,'#8e3a22');gr.addColorStop(.5,`hsl(${rnd(10,18)},55%,${rnd(42,50)}%)`);gr.addColorStop(1,'#7c321d');g.fillStyle=gr;g.fillRect(x+1,y,30,30);g.fillStyle='rgba(0,0,0,.25)';g.fillRect(x,y+28,32,4)}},[6,3]),roughness:.85,side:THREE.DoubleSide}),
+ lattice:std({map:ctex(64,64,(g,w,h)=>{g.clearRect(0,0,w,h);g.strokeStyle='#f2c230';g.lineWidth=6;g.strokeRect(3,3,w-6,h-6);g.lineWidth=4;g.beginPath();g.moveTo(0,0);g.lineTo(w,h);g.stroke()},[1,14]),alphaTest:.5,side:THREE.DoubleSide,roughness:.6}),
+ fence:std({map:ctex(128,64,(g,w,h)=>{g.clearRect(0,0,w,h);g.strokeStyle='#c7ccd1';g.lineWidth=2;for(let x=2;x<w;x+=8){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}for(let y=2;y<h;y+=16){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}},[1,1]),alphaTest:.4,side:THREE.DoubleSide,metalness:.4,roughness:.5}),
+ ral:std({color:0x633a34,metalness:.3,roughness:.55}),ral6001:std({color:0x2e6b3c,metalness:.3,roughness:.45}),ral1003:std({color:0xf2b200,roughness:.7}),
+ birch:std({color:0xdcc092,roughness:.75}),alu:std({color:0xd3d8dc,metalness:.85,roughness:.3}),h20:std({color:0xe9c33b,roughness:.7}),red:std({color:0xc8322a,roughness:.6}),
+ panel:std({color:0xf1f0ec,roughness:.8}),hdpe:std({color:0xd8342a,roughness:.5}),tire:std({color:0x1c1f22,roughness:.9}),
+ grass:std({color:0x7fa35a,roughness:1}),leaf:std({color:0x4f8a3c,roughness:.9,flatShading:true}),leaf2:std({color:0x6a9c45,roughness:.9,flatShading:true}),bark:std({color:0x6b4a2f,roughness:1}),
+ yellow:std({color:0xf2c230,roughness:.55,metalness:.2}),orange:std({color:0xf2661c,roughness:.5}),white:std({color:0xf3f3f0,roughness:.8}),sand:std({color:0xd8bd85,roughness:1}),cloud:new THREE.MeshLambertMaterial({color:0xffffff,emissive:0x8899aa,fog:false}),pal:std({color:0xa8773f,roughness:.9}),asph:std({color:0x4a4f54,roughness:1})
+};
+const logoImg=new Image();logoImg.src='logo.jpg';
+const cpG=new THREE.BoxGeometry(.085,.1,.085),hexG=new THREE.CylinderGeometry(.042,.042,.028,6),torG=new THREE.TorusGeometry(.05,.012,8,16),icoG=new THREE.IcosahedronGeometry(1,1),cylG=new THREE.CylinderGeometry(1,1,1,10),boxG=new THREE.BoxGeometry(1,1,1),sphG=new THREE.SphereGeometry(1,16,12);
+const UP=new THREE.Vector3(0,1,0),tv=new THREE.Vector3();
+function setCyl(m,ax,ay,az,bx,by,bz,r){tv.set(bx-ax,by-ay,bz-az);const L=tv.length()||1e-4;m.position.set((ax+bx)/2,(ay+by)/2,(az+bz)/2);m.scale.set(r,L,r);m.quaternion.setFromUnitVectors(UP,tv.divideScalar(L))}
+function box(mat,w,h,d,x,y,z,sh){const m=new THREE.Mesh(boxG,mat);m.scale.set(w,h,d);m.position.set(x,y,z);if(sh!==false){m.castShadow=true;m.receiveShadow=true}return m}
+function label(text,col,bg){const t=ctex(256,64,(g,w,h)=>{if(bg){g.fillStyle=bg;g.beginPath();g.roundRect?g.roundRect(4,8,w-8,h-16,14):g.rect(4,8,w-8,h-16);g.fill()}g.fillStyle=col;g.font='700 34px "Barlow Condensed",Arial Narrow,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(text,w/2,h/2+1)});const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthWrite:false}));s.scale.set(1.7,.42,1);return s}
+
+let fin=store.get('fin','zinc');
+function applyFin(){const t=MAT.tube;if(fin=='ral'){t.map=null;t.color.setHex(0x633a34);t.metalness=.25;t.roughness=.6}else{t.map=TX.zinc;t.color.setHex(0xffffff);t.metalness=.72;t.roughness=.32}t.needsUpdate=true}
+applyFin();
+const ZI=0.35,ZO=1.35,ZM=0.85,Y0=0.12,TR=0.034;
+let X0=0;
+const gx=x=>x*BAY-X0,gy=y=>y*LVL+Y0;
+const env=new THREE.Group(),ovl=new THREE.Group(),pivot=new THREE.Group(),sg=new THREE.Group();
+scene.add(env,ovl,pivot);pivot.position.z=ZO;sg.position.z=-ZO;pivot.add(sg);
+let ghosts=[],selMesh,candMeshes=[];
+
+function buildEnv(){
+ for(const g of [env,ovl])while(g.children.length)g.remove(g.children[0]);
+ const W=M.C*BAY,H=M.L*LVL;X0=W/2;
+ const gr=new THREE.Mesh(new THREE.PlaneGeometry(220,220),MAT.soil);gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;env.add(gr);
+ env.add(box(MAT.conc,220,.08,2.6,0,.04,1.3));
+ const fw=M.photo?M.fw:0,fh=M.photo?M.fw*M.ar:0;
+ const BW=Math.max(W+9,fw+4),BH=Math.max(H+4.5,9,fh+1);
+ env.add(box(MAT.plaster,BW,BH,10,0,BH/2,-5));
+ env.add(box(MAT.cornice,BW+.6,.45,10.6,0,BH+.2,-5));
+ const ng=M.ng.length?[gx(Math.min(...M.ng)-1)+.15,gx(Math.max(...M.ng)+1)-.15]:null;
+ if(M.photo){const tx=new THREE.TextureLoader().load(M.photo);tx.encoding=THREE.sRGBEncoding;tx.anisotropy=4;
+  const pm=new THREE.Mesh(new THREE.PlaneGeometry(fw,fh),new THREE.MeshStandardMaterial({map:tx,roughness:.9}));pm.position.set(0,fh/2,.05);pm.receiveShadow=true;env.add(pm);
+  env.add(box(MAT.dark,fw+.16,.08,.08,0,fh+.04,.06,false));for(const o of [-1,1])env.add(box(MAT.dark,.08,fh,.08,o*(fw/2+.04),fh/2,.06,false))}
+ for(let fy=1.2;fy<BH-2;fy+=3)for(let wx=-BW/2+1.6;wx<BW/2-1;wx+=2.6){
+  if(M.photo&&Math.abs(wx+.55)<fw/2+.8&&fy<fh+.2)continue;
+  if(ng&&fy<2&&wx>ng[0]-1.2&&wx<ng[1]+.2)continue;
+  const cx=wx+.55,cy=fy+.8;env.add(box(MAT.frame,1.3,1.65,.06,cx,cy,.02,false));env.add(box(MAT.win,1.05,1.4,.08,cx,cy,.03,false));
+  env.add(box(MAT.stone,1.45,.08,.18,cx,cy-.86,.08,false));
+  const op=((cx*7+fy*3)|0)%3==0;for(const o of [-1,1]){const sh=box(MAT.shut,.55,1.6,.04,cx+o*(op?.95:.27),cy,op?.06:.09,false);env.add(sh)}
+ }
+ if(ng){
+  const w=ng[1]-ng[0];
+  env.add(box(MAT.asph,w,.09,2.7,(ng[0]+ng[1])/2,.045,1.35,false));
+  env.add(box(MAT.dark,w-.4,1.85,.1,(ng[0]+ng[1])/2,.93,.03,false));
+  const hz=new THREE.Mesh(new THREE.PlaneGeometry(w,.35),MAT.hazard);hz.rotation.x=-Math.PI/2;hz.position.set((ng[0]+ng[1])/2,.1,2.5);env.add(hz);
+  const l=label('Passo carraio: niente appoggi','#1b2126','#f2c230');l.scale.set(3.4,.84,1);l.position.set((ng[0]+ng[1])/2,.6,3.2);env.add(l);
+ }else if(!M.photo){env.add(box(MAT.dark,1.2,2.2,.1,-BW/2+1.2,1.1,.03,false))}
+ // cartello di cantiere
+ const sx=W/2+2.3,sc=document.createElement('canvas');sc.width=512;sc.height=600;
+ const drawSign=img=>{const g=sc.getContext('2d');g.fillStyle='#e9e9e9';g.fillRect(0,0,512,600);
+  if(img)g.drawImage(img,0,0,512,514);else{g.fillStyle='#1b2126';g.font='800 80px "Barlow Condensed",Arial Narrow,sans-serif';g.textAlign='center';g.fillText('Villalta Srl',256,280)}
+  g.fillStyle='#1b2126';g.fillRect(0,516,512,84);g.fillStyle='#fff';g.font='700 34px "Barlow Condensed",Arial Narrow,sans-serif';g.textAlign='center';g.fillText('CANTIERE · PROVA DI CARICO',256,570);signT.needsUpdate=true};
+ const signT=new THREE.CanvasTexture(sc);signT.encoding=THREE.sRGBEncoding;signT.anisotropy=4;drawSign(logoImg.complete&&logoImg.naturalWidth?logoImg:null);
+ if(!logoImg.complete)logoImg.addEventListener('load',()=>drawSign(logoImg),{once:true});
+ const sp=new THREE.Mesh(new THREE.PlaneGeometry(2.0,2.34),std({map:signT,roughness:.7}));sp.position.set(sx,2.55,2.05);sp.rotation.y=-.35;sp.castShadow=true;env.add(sp);
+ const back=new THREE.Mesh(new THREE.PlaneGeometry(2.0,2.34),MAT.dark);back.position.copy(sp.position);back.rotation.y=-.35+Math.PI;env.add(back);
+ for(const o of [-1,1]){const p=new THREE.Mesh(cylG,MAT.dark);setCyl(p,sx+o*.92*Math.cos(.35),0,2.05+o*.92*Math.sin(.35),sx+o*.92*Math.cos(.35),1.4,2.05+o*.92*Math.sin(.35),.04);env.add(p)}
+ // magazzino: pila di tubi e tavole
+ const px=-W/2-2.4;for(let i=0;i<5;i++)for(let k=0;k<3-(i%2);k++){const t=new THREE.Mesh(cylG,MAT.tube);setCyl(t,px-1.6,.05+i*.07,0.5+k*.08+(i%2)*.04,px+1.6,.05+i*.07,0.5+k*.08+(i%2)*.04,.034);t.castShadow=true;env.add(t)}
+ {const g=grp(px,1.75);rack(g,2.15,1.12,.95);for(let k=0;k<6;k++)telaio(g,.14+k*.13);plab('Contenitore per telai',px,1.45,1.75)}
+ plab('Tubi Ø48,3 · giunti FAV3',px,.75,.6);
+ // etichette
+ for(let i=0;i<M.C;i++){const l=label('Campata '+(i+1),'#1b2126','rgba(255,255,255,.85)');l.scale.set(1.3,.33,1);l.position.set(gx(i)+BAY/2,.32,2.35);ovl.add(l)}
+ for(let j=1;j<=M.L;j++){const l=label('Liv. '+j+' · '+j*2+' m','#1b2126','rgba(255,255,255,.85)');l.scale.set(1.5,.37,1);l.position.set(gx(0)-1.25,gy(j),ZO);ovl.add(l)}
+ decor(W,H,BW,BH);
+ // griglia
+ const pts=[];for(let x=0;x<=M.C;x++)pts.push(gx(x),gy(0),ZO,gx(x),gy(M.L),ZO);for(let y=0;y<=M.L;y++)pts.push(gx(0),gy(y),ZO,gx(M.C),gy(y),ZO);
+ const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
+ ovl.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.35})));
+ const dm=new THREE.MeshBasicMaterial({color:0xffffff}),bm=new THREE.MeshBasicMaterial({color:0xd8342a});
+ for(let x=0;x<=M.C;x++)for(let y=0;y<=M.L;y++){const bad=y==0&&M.ng.includes(x);const d=new THREE.Mesh(sphG,bad?bm:dm);d.scale.setScalar(bad?.1:.065);d.position.set(gx(x),gy(y),ZO);ovl.add(d)}
+ ghosts=M.req.map(([i,j])=>{const g=new THREE.Mesh(boxG,new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:.35,depthWrite:false}));g.scale.set(BAY-.08,.12,1.0);g.position.set(gx(i)+BAY/2,gy(j)+.06,ZM);g.userData.k=i+','+j;ovl.add(g);return g});
+ selMesh=new THREE.Mesh(sphG,new THREE.MeshBasicMaterial({color:0xdcb840}));selMesh.scale.setScalar(.16);selMesh.visible=false;ovl.add(selMesh);
+ candMeshes=[];for(let i=0;i<8;i++){const c=new THREE.Mesh(sphG,new THREE.MeshBasicMaterial({color:0xf3e09a}));c.scale.setScalar(.1);c.visible=false;ovl.add(c);candMeshes.push(c)}
+}
+
+
+function tree(x,z,s){const t=new THREE.Mesh(cylG,MAT.bark);setCyl(t,x,0,z,x,1.6*s,z,.12*s);t.castShadow=true;env.add(t);
+ for(const [dy,r,m] of [[2.1,1.1,MAT.leaf],[2.9,.8,MAT.leaf2]]){const l=new THREE.Mesh(icoG,m);l.scale.setScalar(r*s);l.position.set(x,dy*s,z);l.castShadow=true;env.add(l)}}
+function fenceRun(x1,z1,x2,z2){const L=Math.hypot(x2-x1,z2-z1),n=Math.max(1,Math.round(L/3.5)),ang=Math.atan2(z2-z1,x2-x1);
+ for(let i=0;i<n;i++){const a=(i+.5)/n,cx=x1+(x2-x1)*a,cz=z1+(z2-z1)*a,w=L/n-.06,g=new THREE.Group();g.position.set(cx,0,cz);g.rotation.y=-ang;
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(w,1.9),MAT.fence);m.position.y=1.15;g.add(m);
+  for(const [ax,ay,bx,by] of [[-w/2,.2,-w/2,2.1],[w/2,.2,w/2,2.1],[-w/2,2.1,w/2,2.1],[-w/2,.2,w/2,.2]]){const t=new THREE.Mesh(cylG,MAT.tube);setCyl(t,ax,ay,0,bx,by,0,.02);g.add(t)}
+  for(const o of [-1,1])g.add(box(MAT.conc,.62,.16,.22,o*w/2,.08,0));env.add(g)}}
+function decor(W,H,BW,BH){
+ // strada e marciapiede
+ env.add(box(MAT.asph,220,.04,8,0,.02,6.7,false));env.add(box(MAT.stone,220,.16,.22,0,.08,2.68,false));
+ for(let x=-60;x<60;x+=4)env.add(box(MAT.white,2,.01,.14,x,.045,6.7,false));
+ env.add(box(MAT.conc,220,.1,2.6,0,.05,12,false));
+ // zoccolo, pluviale, tetto a capanna in coppi
+ env.add(box(MAT.stone,BW+.1,.7,.12,0,.35,.04,false));
+ const dp=new THREE.Mesh(cylG,MAT.dark);setCyl(dp,BW/2-.3,0,.12,BW/2-.3,BH,.12,.05);env.add(dp);
+ const sh=new THREE.Shape();sh.moveTo(-.6,0);sh.lineTo(10.6,0);sh.lineTo(5,3.2);sh.lineTo(-.6,0);
+ const rg=new THREE.ExtrudeGeometry(sh,{depth:BW+1,bevelEnabled:false});rg.rotateY(-Math.PI/2);
+ const roof=new THREE.Mesh(rg,MAT.tiles);roof.position.set(-(BW+1)/2,BH+.4,0);roof.castShadow=true;env.add(roof);
+ // case vicine
+ const nb=[[-1,0xe6c27a,BH-1.5],[1,0xd99a8c,BH+2.5]];
+ for(const [o,col,h] of nb){const w=11,x=o*(BW/2+w/2+.3),m=std({color:col,roughness:.95});env.add(box(m,w,h,10,x,h/2,-5.6));
+  for(let fy=1.2;fy<h-1.5;fy+=3)for(let wx=-w/2+1.2;wx<w/2-1;wx+=2.4){env.add(box(MAT.frame,1.2,1.5,.06,x+wx+.5,fy+.75,-.58,false));env.add(box(MAT.win,.95,1.25,.06,x+wx+.5,fy+.75,-.56,false));env.add(box(MAT.shut,.45,1.45,.04,x+wx+.5-.75,fy+.75,-.55,false))}
+  const r=new THREE.Mesh(rg,MAT.tiles);r.scale.set(1,.9,w/(BW+1));r.position.set(x-w/2,h,-.6);env.add(r)}
+ // gru a torre dietro il palazzo
+ const cx=W/2+5,cz=-14,ch=BH+16;
+ const tw=new THREE.Mesh(boxG,MAT.lattice);tw.scale.set(1.6,ch,1.6);tw.position.set(cx,ch/2,cz);env.add(tw);
+ const jib=new THREE.Mesh(boxG,MAT.lattice);jib.scale.set(30,1.3,1.3);jib.position.set(cx-11,ch+.65,cz);env.add(jib);
+ env.add(box(MAT.yellow,2,1.6,1.8,cx,ch-.4,cz+1.4));env.add(box(MAT.conc,3,2,1.6,cx+6.5,ch-.3,cz));
+ const tip=new THREE.Mesh(cylG,MAT.yellow);setCyl(tip,cx,ch,cz,cx,ch+5,cz,.25);env.add(tip);
+ for(const tx of [cx-25,cx+7]){const c=new THREE.Mesh(cylG,MAT.dark);setCyl(c,cx,ch+5,cz,tx,ch+1.3,cz,.03);env.add(c)}
+ const hk=new THREE.Mesh(cylG,MAT.dark);setCyl(hk,cx-17,ch,cz,cx-17,ch*.45,cz,.02);env.add(hk);env.add(box(MAT.orange,.5,.6,.3,cx-17,ch*.45-.3,cz));
+ // recinzioni da cantiere Villalta
+ const fx=W/2+4.4;fenceRun(-fx,.2,-fx,2.55);fenceRun(fx,.2,fx,2.55);fenceRun(-fx,2.55,-W/2-.8,2.55);fenceRun(W/2+.8,2.55,fx,2.55);
+ const bt=new THREE.CanvasTexture(sc0());bt.encoding=THREE.sRGBEncoding;const ban=new THREE.Mesh(new THREE.PlaneGeometry(2.6,1.3),std({map:bt,roughness:.8,side:THREE.DoubleSide}));
+ ban.position.set(-(W/2+.8+fx)/2,1.2,2.6);env.add(ban);if(!logoImg.complete)logoImg.addEventListener('load',()=>{bt.image=sc0();bt.needsUpdate=true},{once:true});
+ // attrezzatura: betoniera, carriola, sabbia, bancale, coni
+ const bx=-W/2-.95,bz=2.25;env.add(box(MAT.dark,.9,.5,.6,bx,.25,bz));
+ const dr=new THREE.Mesh(new THREE.CylinderGeometry(.42,.32,.9,14,1,true),std({color:0xf2661c,roughness:.5,side:THREE.DoubleSide}));dr.position.set(bx,.95,bz);dr.rotation.z=.7;dr.castShadow=true;env.add(dr);
+ const bot=new THREE.Mesh(new THREE.CircleGeometry(.32,14),MAT.orange);bot.position.set(bx-.33,.66,bz);bot.rotation.y=-Math.PI/2;bot.rotation.x=.7;env.add(bot);
+ const wb=new THREE.Group();wb.position.set(W/2+3.6,0,2.1);wb.rotation.y=.6;wb.add(box(MAT.orange,.7,.28,.55,0,.42,0));const wh=new THREE.Mesh(cylG,MAT.dark);wh.scale.set(.16,.07,.16);wh.rotation.x=Math.PI/2;wh.position.set(.45,.16,0);wb.add(wh);
+ for(const o of [-1,1]){const h=new THREE.Mesh(cylG,MAT.dark);setCyl(h,.45,.3,o*.22,-.75,.5,o*.25,.02);wb.add(h)}env.add(wb);
+ env.add(box(MAT.pal,1.1,.12,1.0,W/2+3.2,.06,.8));const bk=box(MAT.brick,1.0,.8,.9,W/2+3.2,.52,.8);env.add(bk);
+ for(const [x,z] of [[-W/2-.4,3.1],[W/2+.4,3.1],[0,3.2]]){const c=new THREE.Mesh(new THREE.ConeGeometry(.18,.6,12),MAT.orange);c.position.set(x,.3,z);c.castShadow=true;env.add(c);env.add(box(MAT.white,.2,.06,.2,x,.38,z,false));env.add(box(MAT.dark,.4,.04,.4,x,.02,z,false))}
+ villaltaProps(W,H,BW,BH,fx);
+ // alberi, prato e nuvole
+ env.add(box(MAT.grass,40,.03,10,-(BW/2+11.5)-14,.015,-1,false));env.add(box(MAT.grass,40,.03,10,(BW/2+11.5)+14,.015,-1,false));
+ for(const [x,z,s] of [[-fx-10.5,1.6,1.1],[fx+14.4,1.5,1.1],[-14,13.5,1],[9,13.6,1.2],[-BW/2-13,-3,1.4]])tree(x,z,s);
+ for(let i=0;i<7;i++){const g=new THREE.Group();for(let k=0;k<4;k++){const c=new THREE.Mesh(sphG,MAT.cloud);c.scale.set(rnd(3,5),rnd(1.4,2.2),rnd(2,3));c.position.set(k*3.2-5,rnd(-.5,.5),rnd(-1,1));g.add(c)}g.position.set(rnd(-60,60),rnd(28,42),rnd(-90,-60));env.add(g)}
+}
+function sc0(){const c=document.createElement('canvas');c.width=512;c.height=256;const g=c.getContext('2d');g.fillStyle='#e9e9e9';g.fillRect(0,0,512,256);
+ if(logoImg.complete&&logoImg.naturalWidth)g.drawImage(logoImg,0,0,598,600,8,8,240,240);g.fillStyle='#1b2126';g.font='800 50px "Barlow Condensed",Arial Narrow,sans-serif';g.fillText('Villalta Srl',262,92);
+ g.font='600 30px Barlow,Arial,sans-serif';g.fillText('Barriere mobili',264,146);g.fillText('per cantiere',264,184);g.fillStyle='#5fcf3f';g.fillRect(264,212,74,10);g.fillStyle='#fff';g.fillRect(338,212,74,10);g.fillStyle='#c8322a';g.fillRect(412,212,74,10);return c}
+
+
+// ---------- prodotti Villalta nel cantiere ----------
+function grp(x,z,ry){const g=new THREE.Group();g.position.set(x,0,z);if(ry)g.rotation.y=ry;env.add(g);return g}
+function tb(p,ax,ay,az,bx,by,bz,r,m){const t=new THREE.Mesh(cylG,m);setCyl(t,ax,ay,az,bx,by,bz,r);t.castShadow=true;p.add(t);return t}
+function bx3(p,m,w,h,d,x,y,z){const b=box(m,w,h,d,x,y,z);p.add(b);return b}
+function plab(t,x,y,z){const l=label(t,'#1b2126','rgba(255,255,255,.88)');const w=Math.max(1.6,t.length*.085);l.scale.set(w,.36,1);l.position.set(x,y,z);env.add(l)}
+function rack(p,w,d,h,m){m=m||MAT.ral;for(const [x,z] of [[-w/2,-d/2],[w/2,-d/2],[-w/2,d/2],[w/2,d/2]])tb(p,x,0,z,x,h,z,.025,m);
+ for(const y of [.06,h])for(const z of [-d/2,d/2])tb(p,-w/2,y,z,w/2,y,z,.022,m);for(const y of [.06,h])for(const x of [-w/2,w/2])tb(p,x,y,-d/2,x,y,d/2,.022,m)}
+function telaio(p,y){for(const z of [-.5,.5])tb(p,-1,y,z,1,y,z,.024,MAT.ral);tb(p,.85,y,-.5,.85,y,.5,.024,MAT.ral);tb(p,.55,y,-.5,.85,y,-.2,.018,MAT.ral);tb(p,.55,y,.5,.85,y,.2,.018,MAT.ral)}
+// puntello telescopico: a piastra, forca o croce
+function puntello(p,x,z,h,head,m){m=m||MAT.ral;const k=h*.56;tb(p,x,0,z,x,k,z,.03,m);tb(p,x,k-.15,z,x,h-.01,z,.022,m);
+ bx3(p,MAT.ral,.15,.008,.15,x,.004,z);const gh=new THREE.Mesh(hexG,MAT.cp);gh.scale.set(1.15,2,1.15);gh.position.set(x,k+.03,z);p.add(gh);tb(p,x-.07,k+.12,z,x+.07,k+.12,z,.008,MAT.dark);
+ if(head=='forca'){bx3(p,m,.12,.008,.16,x,h,z);for(const o of [-1,1])bx3(p,m,.008,.12,.16,x+o*.06,h+.06,z)}
+ else if(head=='croce'){bx3(p,m,.22,.03,.03,x,h,z);bx3(p,m,.03,.03,.22,x,h,z)}
+ else if(head=='cadente'){bx3(p,MAT.alu,.16,.06,.16,x,h,z);bx3(p,MAT.alu,.05,.12,.05,x,h-.08,z)}
+ else bx3(p,m,.15,.008,.15,x,h,z)}
+function propAB(p,a,b,m){const L=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]),t=.56,mx=a.map((v,i)=>v+(b[i]-v)*t);tb(p,...a,...mx,.03,m);tb(p,...mx.map((v,i)=>v-(b[i]-a[i])*.06),...b,.022,m);
+ const gh=new THREE.Mesh(cylG,MAT.cp);setCyl(gh,...mx,...mx.map((v,i)=>v+(b[i]-a[i])*.05/L),.045);p.add(gh)}
+function villaltaProps(W,H,BW,BH,fx){
+ const X=W/2;
+ // Solaio EASYDECK su puntelli con testa cadente
+ {const g=grp(fx+3.4,1.3);for(const x of [-1.5,0,1.5])for(const z of [-.5625,.5625])puntello(g,x,z,2.5,'cadente');
+  for(const x of [-.75,.75]){bx3(g,MAT.alu,1.5,.07,1.125,x,2.6,0);bx3(g,MAT.birch,1.46,.014,1.085,x,2.64,0)}
+  plab('Solaio EASYDECK su puntelli',fx+3.4,3.15,1.3);
+  // travi H20 in fascio
+  const h=grp(fx+3.4,2.3);for(let l=0;l<2;l++)for(let k=0;k<4;k++){const zz=(k-1.5)*.1;bx3(h,MAT.h20,3.9,.2,.08,0,.1+l*.21,zz);for(const o of [-1,1])bx3(h,MAT.red,.06,.205,.085,o*1.95,.1+l*.21,zz)}
+  plab('Travi in legno H20',fx+3.4,.75,2.55)}
+ // Casseforma VILL10 puntellata con puntelli TP tira-spingi
+ {const g=grp(fx+7.2,.25);bx3(g,MAT.birch,2.4,2.7,.02,0,1.35,-.04);for(const [w,h,x,y] of [[2.4,.08,0,.04],[2.4,.08,0,2.66],[.08,2.7,-1.16,1.35],[.08,2.7,1.16,1.35],[2.4,.06,0,.9],[2.4,.06,0,1.8],[.06,2.7,0,1.35]])bx3(g,MAT.alu,w,h,.1,x,y,.03);
+  for(const x of [-.75,.75]){propAB(g,[x,1.95,.1],[x,0,1.9],MAT.ral);bx3(g,MAT.ral,.18,.01,.18,x,.005,1.9);propAB(g,[x,.45,.1],[x,0,.95],MAT.ral)}
+  plab('Casseforma VILL10 · puntelli TP',fx+7.2,3.05,.6)}
+ // Torre di puntellazione modulare (verde RAL 6001)
+ {const g=grp(fx+10.2,.9),s=.55;for(const z of [-s,s]){for(const x of [-s,s]){tb(g,x,.05,z,x,.3,z,.017,MAT.thr);tb(g,x,.3,z,x,3.3,z,.024,MAT.ral6001);bx3(g,MAT.ral6001,.14,.008,.14,x,.004,z);for(const o of [-1,1])bx3(g,MAT.ral6001,.008,.1,.12,x+o*.05,3.45,z);tb(g,x,3.3,z,x,3.4,z,.017,MAT.thr)}
+   for(let y=.3;y<=3.31;y+=.5)tb(g,-s,y,z,s,y,z,.016,MAT.ral6001)}
+  for(const x of [-s,s])for(let k=0;k<3;k++){const y=.3+k*1;tb(g,x,y,-s,x,y+1,s,.014,MAT.ral6001);tb(g,x,y,s,x,y+1,-s,.014,MAT.ral6001)}
+  plab('Torre di puntellazione',fx+10.2,3.9,.9)}
+ // Contenitore per puntelli con puntelli a piastra, forca e croce
+ {const g=grp(fx+12.6,1.3,Math.PI/2);rack(g,2.7,1.0,.75);for(let l=0;l<3;l++)for(let k=0;k<5;k++){const z=(k-2)*.17,y=.12+l*.11;tb(g,-1.3,y,z,.25,y,z,.03,MAT.ral);tb(g,.1,y,z,1.3,y,z,.022,MAT.ral)}
+  plab('Contenitore per puntelli',fx+12.6,1.2,1.3)}
+ // tre puntelli in piedi: a piastra, a forca, a croce
+ {const g=grp(fx+.4,2.3);puntello(g,0,0,2.2,'piastra');puntello(g,.35,0,2.0,'forca');puntello(g,.7,0,1.8,'croce');plab('Puntelli italiani',fx+.75,2.55,2.3)}
+ // Scarica detriti con tramoggia nel Vill-Bag
+ {const top=Math.max(2,M.L*LVL)+.9,g=grp(X+.8,1.0);tb(g,.45,0,0,.45,top+.4,0,.024,MAT.zinc);
+  const tr=new THREE.Mesh(new THREE.CylinderGeometry(.5,.27,.55,16,1,true),std({color:0xf2b200,roughness:.6,side:THREE.DoubleSide}));tr.position.set(0,top,0);tr.castShadow=true;g.add(tr);
+  tb(g,.45,top-.1,0,.25,top-.1,0,.018,MAT.zinc);
+  for(let y=top-.3;y>1.2;y-=.95){const c=new THREE.Mesh(new THREE.CylinderGeometry(.27,.22,.95,14,1,true),std({color:0xf2b200,roughness:.6,side:THREE.DoubleSide}));c.position.set(0,y-.47,0);c.castShadow=true;g.add(c);const rg=new THREE.Mesh(new THREE.TorusGeometry(.27,.02,6,16),MAT.dark);rg.rotation.x=Math.PI/2;rg.position.y=y;g.add(rg)}
+  bx3(g,MAT.ral1003,.95,.85,.95,0,.43,.05);bx3(g,MAT.dark,.9,.02,.9,0,.82,.05);for(const o of [-1,1])bx3(g,MAT.white,.05,.86,.96,o*.3,.43,.05);
+  plab('Scarica detriti · Vill-Bag',X+.8,top+.85,1.0)}
+ // transpallet manuale sotto il bancale di mattoni
+ {const g=grp(X+3.2,.8);for(const o of [-1,1])bx3(g,MAT.red,.16,.06,1.15,o*.28,.04,.05);bx3(g,MAT.red,.7,.18,.12,0,.12,.65);tb(g,0,.2,.68,0,1.05,.95,.02,MAT.dark);tb(g,-.12,1.05,.95,.12,1.05,.95,.02,MAT.dark)}
+ // Monoblocco prefabbricato (ufficio di cantiere)
+ {const g=grp(-fx-4,1.05);bx3(g,MAT.panel,5,2.5,2.1,0,1.35,0);bx3(g,MAT.dark,5.1,.12,2.2,0,2.66,0);bx3(g,MAT.dark,5.1,.12,2.2,0,.06,0);
+  for(let x=-2.3;x<=2.31;x+=.4)bx3(g,std({color:0xdedcd6,roughness:.8}),.02,2.36,.01,x,1.35,1.056);
+  bx3(g,MAT.win,1.2,.9,.04,-1.2,1.65,1.07);bx3(g,MAT.win,1.2,.9,.04,.6,1.65,1.07);bx3(g,MAT.dark,.9,2.0,.04,1.85,1.12,1.07);
+  plab('Monoblocco prefabbricato',-fx-4,3.05,1.05)}
+ // Cavalletti edili regolabili con tavola da lavoro
+ {const g=grp(-fx-8,1.3);for(const x of [-.8,.8]){tb(g,x-.05,1.0,-.0,x+.05,1.0,0,.03,MAT.ral);for(const [dx,dz] of [[-.35,-.3],[.35,-.3],[-.35,.3],[.35,.3]])tb(g,x+dx*.2,0,dz,x,1.0,0,.018,MAT.ral);tb(g,x,0,0,x,1.0,0,.02,MAT.zinc)}
+  for(const z of [-.12,.12])bx3(g,MAT.wood,2.1,.045,.22,0,1.05,z);plab('Cavalletti edili',-fx-8,1.6,1.3)}
+ // Transenne: metalliche zincate e in HDPE
+ for(let k=0;k<2;k++){const g=grp(fx+2.4+k*2.05,3.0);tb(g,-1,.15,0,-1,1.1,0,.02,MAT.zinc);tb(g,1,.15,0,1,1.1,0,.02,MAT.zinc);tb(g,-1,1.1,0,1,1.1,0,.02,MAT.zinc);tb(g,-1,.3,0,1,.3,0,.02,MAT.zinc);for(let x=-.85;x<.9;x+=.17)tb(g,x,.3,0,x,1.1,0,.01,MAT.zinc);for(const o of [-1,1])tb(g,o,.15,0,o+.18*o,0,0,.015,MAT.zinc)}
+ for(let k=0;k<2;k++){const g=grp(-fx-2.6-k*2.05,3.0);bx3(g,MAT.hdpe,2,.9,.06,0,.55,0);for(const y of [.4,.75])bx3(g,MAT.white,1.9,.1,.065,0,y,0);for(const o of [-1,1])bx3(g,MAT.hdpe,.12,.06,.6,o*.85,.03,0)}
+ plab('Transenne',fx+3.4,1.5,3.0);
+ // Parapetto per tetto inclinato (PTI) sulla gronda
+ {const y0=BH+.4,z=.55;for(let x=-BW/2+.4;x<=BW/2-.3;x+=1.6){const t=new THREE.Mesh(cylG,MAT.zinc);setCyl(t,x,y0,z,x,y0+1.1,z,.022);env.add(t)}
+  for(const dy of [.5,1.05]){const t=new THREE.Mesh(cylG,MAT.zinc);setCyl(t,-BW/2+.4,y0+dy,z,BW/2-.3,y0+dy,z,.02);env.add(t)}env.add(box(MAT.zinc,BW-.7,.15,.02,0,y0+.1,z,false))}
+ // Autobetoniera sulla strada
+ {const g=grp(-X-13,8.2);bx3(g,MAT.dark,7,.4,2.2,0,.9,0);bx3(g,MAT.white,2,2.2,2.3,2.8,2.0,0);bx3(g,MAT.win,.05,.9,2.0,3.81,2.4,0);
+  const d=new THREE.Mesh(new THREE.CylinderGeometry(.9,1.15,3.6,16),MAT.orange);d.rotation.z=Math.PI/2+.25;d.position.set(-.6,2.3,0);d.castShadow=true;g.add(d);
+  for(const x of [2.6,-1.2,-2.6])for(const z of [-1,1]){const w=new THREE.Mesh(cylG,MAT.tire);w.scale.set(.5,.35,.5);w.rotation.x=Math.PI/2;w.position.set(x,.5,z);g.add(w)}}
+}
+
+// ---------- modello visivo ----------
+let VM=null;
+function pt(x,y,ground){return {x,y,x0:x,y0:y,px:x,py:y,fixed:!!ground}}
+function rebuild(){
+ while(sg.children.length){const c=sg.children.pop();if(c.userData.own)c.material.dispose()}
+ pivot.rotation.x=0;
+ VM={pts:{},mems:[],decks:[],ties:[],trans:[]};
+ const P=k=>{if(!VM.pts[k]){const [x,y]=k.split(',').map(Number);VM.pts[k]=pt(gx(x),gy(y),y==0)}return VM.pts[k]};
+ for(const k in st.mem){
+  const m=st.mem[k],mat=(m.h?MAT.heavy:MAT.tube).clone();
+  if(k==lastFail){mat.emissive=new THREE.Color(0xd8342a);mat.emissiveIntensity=.8}
+  const mk=()=>{const c=new THREE.Mesh(cylG,mat);c.castShadow=true;c.userData.own=true;sg.add(c);return c};
+  const o={k,kind:kindOf(m.a,m.b),pa:P(nk(...m.a)),pb:P(nk(...m.b)),mi:mk(),mo:mk(),mat,r:m.h?TR*1.35:TR};
+  o.mo.userData.own=false;VM.mems.push(o);
+ }
+ const mn=montNodes(st);
+ for(const q of mn){const [x,y]=q.split(',').map(Number);if(y<1)continue;const c=new THREE.Mesh(cylG,MAT.tube);c.castShadow=true;sg.add(c);VM.trans.push({p:P(q),mesh:c})}
+ for(const x of baseNodes(st)){for(const z of [ZI,ZO]){sg.add(box(MAT.cp,.15,.008,.15,gx(x),.004,z));const j=new THREE.Mesh(cylG,MAT.thr);setCyl(j,gx(x),0,z,gx(x),Y0+.06,z,.017);sg.add(j);const nt=new THREE.Mesh(hexG,MAT.cp);nt.position.set(gx(x),.075,z);nt.castShadow=true;sg.add(nt)}}
+ for(const dk in st.deck){
+  const [i,j]=dk.split(',').map(Number),t=st.deck[dk],mem=VM.mems.find(o=>o.k==mkey([i,j],[i+1,j]));if(!mem)continue;
+  const g=new THREE.Group(),mat=t?MAT.steel:MAT.wood,half=(BAY-.06)/2;
+  const lp=new THREE.Group(),rp=new THREE.Group();lp.position.x=-half;rp.position.x=half;
+  for(const [pv,sx] of [[lp,1],[rp,-1]]){
+   if(t){for(const zz of [-.245,.245]){pv.add(box(mat,half,.045,.47,sx*half/2,.06,zz));pv.add(box(MAT.cp,.05,.07,.47,sx*.02,.045,zz))}}
+   else for(const zz of [-.36,-.12,.12,.36])pv.add(box(mat,half,.045,.22,sx*half/2,.06,zz));
+  }
+  g.add(lp,rp);
+  const toe=box(MAT.zinc,BAY-.06,.15,.02,0,.16,.5);g.add(toe);const rail=new THREE.Mesh(cylG,MAT.zinc);setCyl(rail,-BAY/2,1.02,.53,BAY/2,1.02,.53,.022);rail.castShadow=true;g.add(rail);const rail2=new THREE.Mesh(cylG,MAT.zinc);setCyl(rail2,-BAY/2,.55,.53,BAY/2,.55,.53,.018);g.add(rail2);
+  const br=new THREE.Group();g.add(br);
+  const kg=(M.req.some(r=>r[0]==i&&r[1]==j)?M.load:0);let pile=null,crate=null;
+  if(kg){pile=box(MAT.brick,1.15,1,.55,-.1,0,-.1);pile.userData.h=.12+.28*kg/250;br.add(pile)}
+  if(M.pallet&&M.pallet.i==i&&M.pallet.j==j){br.add(box(MAT.pal,.9,.1,.8,.3,.14,.05));crate=box(MAT.brick,.82,1,.72,.3,0,.05);crate.userData.h=.85;br.add(crate)}
+  br.visible=false;sg.add(g);
+  VM.decks.push({k:dk,mem,g,lp,rp,br,pile,crate,toe});
+ }
+ const ncp=VM.mems.reduce((a,o)=>a+(o.kind=='mont'?0:(st.mem[o.k].h?8:4)),0)+VM.trans.length*2;
+ VM.cp=new THREE.InstancedMesh(cpG,MAT.cp,Math.max(1,ncp));VM.cp.castShadow=true;sg.add(VM.cp);
+ for(const tk in st.tie){const g=new THREE.Group(),c=new THREE.Mesh(cylG,MAT.dark);setCyl(c,0,0,ZI,0,0,.02,.026);g.add(c);g.add(box(MAT.dark,.16,.16,.03,0,0,.02));const cp=box(MAT.cp,.09,.1,.09,0,0,ZI);g.add(cp);const ring=new THREE.Mesh(torG,MAT.cp);ring.position.z=.06;g.add(ring);sg.add(g);VM.ties.push({p:P(tk),g})}
+ place();
+}
+function place(){
+ for(const o of VM.mems){const a=o.pa,b=o.pb;setCyl(o.mi,a.x,a.y,ZI,b.x,b.y,ZI,o.r);setCyl(o.mo,a.x,a.y,ZO,b.x,b.y,ZO,o.r)}
+ for(const t of VM.trans)setCyl(t.mesh,t.p.x,t.p.y+.05,ZI-.08,t.p.x,t.p.y+.05,ZO+.08,.028);
+ if(VM.cp){const D=place.d||(place.d=new THREE.Object3D());let n=0;
+  for(const o of VM.mems){if(o.kind=='mont')continue;const a=o.pa,b=o.pb,dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,ang=Math.atan2(uy,ux)-Math.PI/2;
+   for(const z of [ZI,ZO])for(const off of (st.mem[o.k]&&st.mem[o.k].h?[.07,.17]:[.07]))for(const [px,py] of [[a.x+ux*off,a.y+uy*off],[b.x-ux*off,b.y-uy*off]]){D.position.set(px,py,z);D.rotation.set(0,0,ang);D.updateMatrix();VM.cp.setMatrixAt(n++,D.matrix)}}
+  for(const t of VM.trans)for(const z of [ZI,ZO]){D.position.set(t.p.x,t.p.y+.05,z);D.rotation.set(Math.PI/2,0,0);D.updateMatrix();VM.cp.setMatrixAt(n++,D.matrix)}
+  VM.cp.count=n;VM.cp.instanceMatrix.needsUpdate=true}
+ for(const d of VM.decks){const a=d.mem.pa,b=d.mem.pb;d.g.position.set((a.x+b.x)/2,(a.y+b.y)/2,ZM);d.g.rotation.z=Math.atan2(b.y-a.y,b.x-a.x)}
+ for(const t of VM.ties){const p=t.p;t.g.position.set(p.x,p.y,0);t.g.visible=Math.hypot(p.x-p.x0,p.y-p.y0)<.25}
+}
+function setLoad(f){
+ for(const d of VM.decks){d.br.visible=f>0;for(const m of [d.pile,d.crate])if(m){const h=Math.max(.01,m.userData.h*f);m.scale.y=h;m.position.y=(m===d.crate?.19:.085)+h/2}}
+}
+const cG=new THREE.Color(0x2fae5b),cY=new THREE.Color(0xf2c230),cR=new THREE.Color(0xe23b2e);
+function ucol(u,out){if(u<.6)out.copy(cG).lerp(cY,u/.6);else out.copy(cY).lerp(cR,Math.min(1,(u-.6)/.4))}
+function colorMembers(f){
+ const a=plan.a;
+ for(const o of VM.mems){let u;if(a.mech){const m=st.mem[o.k];u=(a.unstable.has(nk(...m.a))||a.unstable.has(nk(...m.b)))?f/plan.ev.f:0}else u=(a.util[o.k]||0)*f;ucol(u,o.mat.color);o.mat.emissive.setHex(0)}
+}
+function resetColors(){for(const o of VM.mems)o.mat.color.copy(st.mem[o.k].h?MAT.heavy.color:MAT.tube.color)}
+
+// ---------- camera ----------
+const T=new THREE.Vector3();let yaw=.38,pitch=.16,dist=14,shake=0;
+function frameCam(){
+ const W=M.C*BAY+3.5,H=M.L*LVL+2.5,asp=innerWidth/innerHeight,tf=Math.tan(22.5*Math.PI/180);
+ T.set(0,M.L*LVL*.42+.4,ZM);
+ dist=Math.max((H/2+1.6)/tf,(W/2+.6)/(tf*asp))*1.12;yaw=.38;pitch=.16;
+}
+function updCam(){
+ const d=dist,cp=Math.cos(pitch);
+ cam.position.set(T.x+d*Math.sin(yaw)*cp+(Math.random()-.5)*shake,T.y+d*Math.sin(pitch)+(Math.random()-.5)*shake,T.z+d*Math.cos(yaw)*cp);
+ cam.lookAt(T);shake*=.9;
+}
+function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+
+// ---------- input ----------
+const ptrs=new Map();let gest=null;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:performance.now()});
+ if(ptrs.size==2){const [a,b]=[...ptrs.values()];gest={pinch:Math.hypot(a.x-b.x,a.y-b.y),d0:dist,moved:true}}else gest={moved:false}});
+cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+ if(ptrs.size==2&&gest&&gest.pinch){const [a,b]=[...ptrs.values()];dist=Math.min(48,Math.max(5,gest.d0*gest.pinch/Math.max(20,Math.hypot(a.x-b.x,a.y-b.y))));return}
+ if(Math.hypot(e.clientX-p.sx,e.clientY-p.sy)>9&&gest)gest.moved=true;
+ if(gest&&gest.moved&&ptrs.size==1){yaw=Math.max(-1.25,Math.min(1.25,yaw-dx*.006));pitch=Math.max(.02,Math.min(1.25,pitch+dy*.005))}});
+const up=e=>{const p=ptrs.get(e.pointerId);ptrs.delete(e.pointerId);if(p&&gest&&!gest.moved&&ptrs.size==0&&performance.now()-p.t<600)tap(e.clientX,e.clientY);if(ptrs.size==0)gest=null};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);gest=null});
+cv.addEventListener('wheel',e=>{e.preventDefault();dist=Math.min(48,Math.max(5,dist*(1+Math.sign(e.deltaY)*.08)))},{passive:false});
+
+const pv=new THREE.Vector3();
+function scr(x,y,z){pv.set(x,y,z).project(cam);return [(pv.x+1)/2*innerWidth,(1-pv.y)/2*innerHeight,pv.z]}
+function nearest(list,cx,cy,maxd){let best=null,bd=maxd;for(const it of list){const [sx,sy,sz]=scr(...it.p);if(sz>1)continue;const d=Math.hypot(sx-cx,sy-cy)*(it.w||1);if(d<bd){bd=d;best=it}}return best}
+const okNode=(x,y)=>x>=0&&x<=M.C&&y>=0&&y<=M.L&&!(y==0&&M.ng.includes(x));
+function nodeAt(cx,cy){const l=[];for(let x=0;x<=M.C;x++)for(let y=0;y<=M.L;y++)l.push({n:[x,y],p:[gx(x),gy(y),ZO]});const r=nearest(l,cx,cy,42);return r&&r.n}
+
+function tap(cx,cy){
+ if(mode!='build')return;
+ if(tool=='tube'||tool=='heavy'){
+  const n=nodeAt(cx,cy);if(!n){sel=null;updSel();return}
+  if(!okNode(...n)){toast('Qui non si appoggia: è il passo carraio.');return}
+  if(!sel){sel=n;updSel();return}
+  if(sel[0]==n[0]&&sel[1]==n[1]){sel=null;updSel();return}
+  if(Math.abs(sel[0]-n[0])<=1&&Math.abs(sel[1]-n[1])<=1){if(addMem(sel,n,tool=='heavy'))sel=n;updSel()}
+  else{sel=n;updSel()}
+ }else if(tool=='wood'||tool=='steel'){
+  const l=[];for(let i=0;i<M.C;i++)for(let j=1;j<=M.L;j++)l.push({b:[i,j],p:[gx(i)+BAY/2,gy(j)+.05,ZM]});
+  const r=nearest(l,cx,cy,60);if(!r)return;const [i,j]=r.b,k=i+','+j,t=tool=='steel'?1:0;
+  if(!st.mem[mkey([i,j],[i+1,j])]){toast('Prima monta il corrente sotto questa campata (livello '+j+').');return}
+  if(st.deck[k]===t){toast('Questa campata ha già la '+DECK[t].n.toLowerCase()+'.');return}
+  push();st.deck[k]=t;changed();
+ }else if(tool=='tie'){
+  const n=nodeAt(cx,cy);if(!n)return;const k=nk(...n);
+  if(n[1]<1||!montNodes(st).has(k)){toast('L’ancoraggio va su un nodo con montante, sopra terra.');return}
+  if(st.tie[k]){toast('Nodo già ancorato.');return}
+  push();st.tie[k]=1;changed();
+ }else if(tool=='del'){
+  const l=[];
+  for(const k in st.mem){const m=st.mem[k];l.push({t:'m',k,p:[(gx(m.a[0])+gx(m.b[0]))/2,(gy(m.a[1])+gy(m.b[1]))/2,ZO]})}
+  for(const k in st.deck){const [i,j]=k.split(',').map(Number);l.push({t:'d',k,p:[gx(i)+BAY/2,gy(j)+.06,ZM],w:.8})}
+  for(const k in st.tie){const [x,y]=k.split(',').map(Number);l.push({t:'t',k,p:[gx(x),gy(y),ZI],w:.9})}
+  const r=nearest(l,cx,cy,40);if(!r)return;push();
+  if(r.t=='m')delMem(r.k);else if(r.t=='d')delete st.deck[r.k];else delete st.tie[r.k];
+  changed();
+ }
+}
+function addMem(a,b,h){
+ const k=mkey(a,b),ex=st.mem[k];
+ if(ex){if(!!ex.h==h){toast('Tubo già presente.');return true}push();ex.h=h;changed();return true}
+ push();st.mem[k]={a:[...a],b:[...b],h};changed();return true;
+}
+function delMem(k){
+ const m=st.mem[k];delete st.mem[k];
+ if(kindOf(m.a,m.b)=='corr'){const dk=Math.min(m.a[0],m.b[0])+','+m.a[1];delete st.deck[dk]}
+ const mn=montNodes(st);for(const t in st.tie)if(!mn.has(t))delete st.tie[t];
+}
+function push(){hist.push(JSON.stringify(st));if(hist.length>150)hist.shift()}
+function changed(){lastFail=null;rebuild();hud();store.set('d'+mi,st)}
+function updSel(){
+ selMesh.visible=!!sel;candMeshes.forEach(c=>c.visible=false);if(!sel)return;
+ selMesh.position.set(gx(sel[0]),gy(sel[1]),ZO);let i=0;
+ for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){if(!dx&&!dy)continue;const x=sel[0]+dx,y=sel[1]+dy;if(!okNode(x,y))continue;const c=candMeshes[i++];c.visible=true;c.position.set(gx(x),gy(y),ZO)}
+}
+
+// ---------- HUD ----------
+const ICON={
+ tube:'<svg viewBox="0 0 34 24"><path d="M5 20L29 4" stroke="#8d969e" stroke-width="5" stroke-linecap="round"/></svg>',
+ heavy:'<svg viewBox="0 0 34 24"><path d="M5 20L29 4" stroke="#dcb840" stroke-width="7" stroke-linecap="round"/><circle cx="17" cy="12" r="4" fill="#1b2126"/></svg>',
+ wood:'<svg viewBox="0 0 34 24"><rect x="2" y="8" width="30" height="8" rx="2" fill="#c48b4f"/><path d="M5 11H28M7 13.5H26" stroke="#8a5a2b" stroke-width="1"/></svg>',
+ steel:'<svg viewBox="0 0 34 24"><rect x="2" y="8" width="30" height="8" rx="2" fill="#9ea7ae"/><g fill="#5d666c"><circle cx="7" cy="12" r="1.5"/><circle cx="13" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="25" cy="12" r="1.5"/></g></svg>',
+ tie:'<svg viewBox="0 0 34 24"><rect x="2" y="2" width="6" height="20" fill="#d9c6a5"/><path d="M8 12H28" stroke="#3b4247" stroke-width="4"/><rect x="26" y="8" width="6" height="8" fill="#dcb840"/></svg>',
+ del:'<svg viewBox="0 0 34 24"><path d="M10 4L24 20M24 4L10 20" stroke="#d8342a" stroke-width="4" stroke-linecap="round"/></svg>'
+};
+const TOOLS=[['tube','Tubo e giunto'],['heavy','Doppio giunto'],['wood','Tavola legno'],['steel','Tavola metallica'],['tie','Ancoraggio'],['del','Cancella']];
+const INFO={
+ tube:'<b>Tubo Ø48,3 e giunto FAV3</b>: tocca due nodi vicini. Montante €22 · corrente €12 · diagonale €14. Basette regolabili (€8), traversi e spinotti di giunzione si aggiungono da soli.',
+ heavy:'<b>Doppio giunto FAV3</b>: lo stesso tubo con due giunti per nodo, regge il doppio. Montante €34 · corrente €20 · diagonale €24. Tocca un tubo già montato per rinforzarlo.',
+ wood:'<b>Tavola da ponte in legno</b> €18 · portata 400 kg. Si posa su una campata che ha il corrente.',
+ steel:'<b>Tavola metallica</b> €34 · portata 900 kg, per i carichi pesanti. Fermapiede e parapetto di protezione sono inclusi.',
+ tie:'<b>Ancoraggio</b>: gancio assiale e tubo di ancoraggio, €10. Evita il ribaltamento e copre la sua colonna e quelle accanto.',
+ del:'<b>Cancella</b>: tocca un tubo, una tavola o un ancoraggio.'
+};
+$('#tools').innerHTML=TOOLS.map(([k,n])=>`<button class="tl" data-t="${k}" aria-label="${n}">${ICON[k]}<span>${n}</span></button>`).join('');
+$('#tools').addEventListener('click',e=>{const b=e.target.closest('.tl');if(!b)return;tool=b.dataset.t;sel=null;updSel();hud()});
+function hud(){
+ document.querySelectorAll('.tl').forEach(b=>b.classList.toggle('on',b.dataset.t==tool));
+ $('#tinfo').innerHTML=INFO[tool];
+ const c=costOf(st);
+ if(M.free){$('#costT').textContent='Preventivo '+eur(c);$('#costBar').style.width='0';$('#cost').classList.remove('over');$('#cost i').hidden=true}
+ else{$('#cost i').hidden=false;$('#costT').textContent=eur(c)+' / '+eur(M.budget);$('#costBar').style.width=Math.min(100,c/M.budget*100)+'%';$('#cost').classList.toggle('over',c>M.budget)}
+ for(const g of ghosts)g.visible=!(g.userData.k in st.deck);
+}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+
+$('#bUndo').onclick=()=>{if(!hist.length){toast('Niente da annullare.');return}st=JSON.parse(hist.pop());sel=null;updSel();changed()};
+$('#bClear').onclick=()=>{if(!Object.keys(st.mem).length)return;push();st=emptyState();sel=null;updSel();changed();toast('Svuotato. Puoi annullare.')};
+$('#bView').onclick=()=>frameCam();
+$('#bMenu').onclick=()=>showMenu();
+$('#bBrief').onclick=()=>brief();
+$('#bTest').onclick=()=>startTest();
+$('#bSave').onclick=()=>{if(mode=='build')saveDlg()};
+
+const gearPath=(()=>{let d='';const n=12,R1=21,R2=17;for(let i=0;i<n*2;i++){const a0=i/(n*2)*Math.PI*2,a1=(i+1)/(n*2)*Math.PI*2,r=i%2?R2:R1;d+=(i?'L':'M')+(24+r*Math.cos(a0)).toFixed(1)+' '+(24+r*Math.sin(a0)).toFixed(1)+'L'+(24+r*Math.cos(a1)).toFixed(1)+' '+(24+r*Math.sin(a1)).toFixed(1)}return d+'Z'})();
+const gear=t=>`<svg viewBox="0 0 48 48"><path d="${gearPath}" fill="#dcb840" stroke="#111" stroke-width="2"/><circle cx="24" cy="24" r="12.5" fill="#fff" stroke="#111" stroke-width="2"/><text x="24" y="29.5" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="16" fill="#111">${t}</text></svg>`;
+function stars(n){return '<i>'+'★'.repeat(n)+'</i>'+'★'.repeat(3-n)}
+function showMenu(){
+ mode='menu';$('#menu').hidden=false;$('#top').hidden=$('#bot').hidden=$('#meter').hidden=$('#modal').hidden=true;
+ $('#mlist').innerHTML=`<h2 class="sec">Il tuo lavoro</h2><button class="mi foto" data-i="foto"><span class="n"><svg viewBox="0 0 32 32" width="34" height="34"><rect x="3" y="9" width="26" height="18" rx="3" fill="#dcb840"/><rect x="11" y="5" width="10" height="6" rx="2" fill="#dcb840"/><circle cx="16" cy="18" r="6" fill="#1b2126"/><circle cx="16" cy="18" r="3" fill="#fff"/></svg></span><span><b>Il tuo cantiere</b><small>Fotografa una facciata vera e progetta il ponteggio</small></span><span class="st"></span></button>`+`<button class="mi foto" data-i="proj"><span class="n"><svg viewBox="0 0 32 32" width="34" height="34"><path d="M4 8h9l3 3h12v15H4z" fill="#dcb840"/><path d="M9 17h14M9 21h9" stroke="#1b2126" stroke-width="2.4"/></svg></span><span><b>I miei progetti</b><small>Apri, duplica e modifica i progetti salvati</small></span><span class="st"></span></button>`+`<h2 class="sec">Missioni</h2>`+MISSIONS.map((m,i)=>{const b=store.get('b'+i,null);return `<button class="mi" data-i="${i}"><span class="n">${gear(i+1)}</span><span><b>${m.t}</b><small>${m.p} · budget ${eur(m.budget)}${b?' · record '+eur(b.c):''}</small></span><span class="st">${stars(b?b.s:0)}</span></button>`}).join('')+`<h2 class="sec">Prodotti</h2><button class="mi" data-i="cat"><span class="n">${gear('FA')}</span><span><b>Catalogo Villalta</b><small>Tutti i prodotti, con quelli che trovi nel gioco</small></span><span class="st"></span></button>`;
+}
+$('#mlist').addEventListener('click',e=>{const b=e.target.closest('.mi');if(!b)return;if(b.dataset.i=='foto')photoSetup();else if(b.dataset.i=='proj')projList();else if(b.dataset.i=='cat')catalog();else load(+b.dataset.i)});
+function load(i,PM,stO,pj){
+ mi=PM?'foto':i;M=PM||MISSIONS[i];curPj=pj?{id:pj.id,name:pj.name,created:pj.created}:null;st=stO?JSON.parse(JSON.stringify(stO)):(store.get('d'+mi,null)||emptyState());hist=[];sel=null;lastFail=null;tool='tube';
+ buildEnv();rebuild();frameCam();updSel();
+ $('#menu').hidden=true;$('#top').hidden=$('#bot').hidden=false;$('#mName').textContent=pj?pj.name:PM?M.t:(i+1)+'. '+M.t;
+ mode='build';hud();if(pj)toast('Progetto aperto: puoi modificarlo e salvarlo.');else brief();
+}
+function reqText(){const by={};for(const [i,j] of M.req)(by[j]=by[j]||[]).push(i+1);return Object.keys(by).map(j=>`livello ${j} (${j*2} m), campate ${Math.min(...by[j])}–${Math.max(...by[j])}`).join(' e ')}
+function brief(){
+ if(M.free){modal(`<h2>${M.t}</h2><p class="sub">Dalla tua foto · facciata di ${M.fw.toLocaleString('it-IT')} m</p><ul><li><b>Ponteggio:</b> ${M.C} campate da 1,80 m, alto ${M.L*2} m</li><li><b>Impalcato di lavoro:</b> ${reqText()} (in giallo)</li><li><b>Carico di lavoro:</b> ${M.load} kg per campata · <b>vento</b> ${M.wind<150?'debole':M.wind<230?'moderato':'forte'}</li></ul><p class="hint">Monta il ponteggio sulla tua facciata: montanti, correnti, diagonali, tavole e ancoraggi. Nessun budget: alla fine della prova ricevi la distinta dei materiali Villalta.</p><p class="ctl">Trascina per girare la vista, pizzica per lo zoom. La foto resta sul tuo telefono.</p>${finSel()}<div class="btns"><button data-a="photo">Cambia foto</button><button class="go" data-a="close">Al lavoro</button></div>`);return}
+ const w=M.wind<150?'debole':M.wind<230?'moderato':'forte';
+ modal(`<h2>${M.t}</h2><p class="sub">${M.p}</p><ul>
+  <li><b>Impalcato di lavoro:</b> ${reqText()} (in giallo)</li>
+  <li><b>Carico di lavoro:</b> ${M.load} kg per campata</li>
+  ${M.pallet?`<li><b>Bancale di mattoni:</b> ${M.pallet.kg} kg sulla campata ${M.pallet.i+1}</li>`:''}
+  ${M.ng.length?`<li><b>Passo carraio:</b> nessun appoggio a terra sotto le campate ${Math.min(...M.ng)}–${Math.max(...M.ng)+1}</li>`:''}
+  <li><b>Vento:</b> ${w} · <b>Budget:</b> ${eur(M.budget)}</li></ul>
+  <p class="hint">${M.hint}</p><p class="ctl">Trascina per girare la vista, pizzica o usa la rotella per lo zoom.</p>
+  ${finSel()}<div class="btns"><button class="go" data-a="close">Al lavoro</button></div>`);
+}
+function modal(h){$('#mcard').innerHTML=h;$('#modal').hidden=false}
+$('#mcard').addEventListener('change',e=>{if(e.target.id=='fin'){fin=e.target.value;store.set('fin',fin);applyFin();if(M)rebuild()}});
+$('#mcard').addEventListener('submit',e=>{e.preventDefault();if(e.target.id=='svF')doSave(curPj?curPj.id:null);if(e.target.id=='prF')priceSave()});
+$('#mcard').addEventListener('click',e=>{const pb=e.target.closest('[data-p]');if(pb){pjAct(pb.dataset.p,pb.closest('.pj').dataset.id,pb);return}
+ const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a=='svnew'){doSave(null);return}if(a=='predit'){priceForm(CAT[curCat]);return}if(a=='prdel'){priceDel();return}
+ if(a=='copy'){const t=bomText();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copiata'},()=>{const ta=$('#bomTxt');if(ta){ta.hidden=false;ta.select()}b.textContent='Seleziona e copia'});return}
+ if(a=='pgo'){photoGo();return}
+ if(!a)return;
+ $('#modal').hidden=true;
+ if(a=='photo')photoSetup();
+ if(a=='edit')backToBuild();if(a=='next'){if(M.free)showMenu();else if(mi<MISSIONS.length-1)load(mi+1);else showMenu()}if(a=='menu')showMenu()});
+
+// ---------- prova di carico ----------
+let te=0,hold=0,tc=0,sim=null,tip=null,brk=null,collapsed=false;
+function startTest(){
+ if(mode!='build')return;
+ if(!Object.keys(st.mem).length){toast('Prima costruisci il ponteggio.');return}
+ const miss=M.req.filter(([i,j])=>!((i+','+j) in st.deck));
+ if(miss.length){toast('Mancano '+miss.length+' tavole sugli impalcati gialli.');return}
+ plan=testPlan(st,M);plan.fail=plan.ev?plan.ev.f:Infinity;
+ sel=null;updSel();ovl.visible=false;$('#bot').classList.add('lock');$('#meter').hidden=false;
+ te=0;hold=0;sim=tip=brk=null;mode='test';
+}
+function collapse(){
+ const ev=plan.ev;mode='collapse';tc=0;shake=.35;
+ if(ev.type=='tip'){tip={th:0,om:0,h:Math.max(2,M.L*LVL)}}
+ else if(ev.type=='plank'){const d=VM.decks.find(d=>d.k==ev.deck);if(d)brk={d,t:0,vy:0,y:0}}
+ else{
+  const cas=ev.type=='mem'?cascade(st,M):{broken:[],mech:true};
+  if(ev.type=='mem'){lastFail=plan.a.worst}
+  startSim(cas.broken,cas.mech);
+ }
+}
+function startSim(broken,nudge){
+ const ps=new Set(Object.values(VM.pts)),sticks=[];
+ for(const o of VM.mems){
+  if(broken.includes(o.k)){
+   const v=rnd(-.02,.02);o.pa={x:o.pa.x,y:o.pa.y,px:o.pa.x-v,py:o.pa.y-.01,x0:0,y0:0};o.pb={x:o.pb.x,y:o.pb.y,px:o.pb.x+v,py:o.pb.y,x0:0,y0:0};ps.add(o.pa);ps.add(o.pb);
+   o.mat.color.copy(cR);o.mat.emissive.setHex(0x661010);
+  }
+  sticks.push({a:o.pa,b:o.pb,L:Math.hypot(o.pa.x-o.pb.x,o.pa.y-o.pb.y)});
+ }
+ if(nudge){const H=Math.max(1,M.L*LVL);for(const p of ps)if(!p.fixed)p.px=p.x-.012*(p.y/H+.2)}
+ sim={ps:[...ps],sticks};
+}
+function simStep(){
+ const dt=1/180,g=9.81*dt*dt;
+ for(let s=0;s<3;s++){
+  for(const p of sim.ps){if(p.fixed)continue;const vx=(p.x-p.px)*.998,vy=(p.y-p.py)*.998;p.px=p.x;p.py=p.y;p.x+=vx;p.y+=vy-g}
+  for(let it=0;it<10;it++){
+   for(const k of sim.sticks){const a=k.a,b=k.b,dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1e-6,df=(d-k.L)/d;
+    if(a.fixed&&b.fixed)continue;const wa=a.fixed?0:b.fixed?1:.5,wb=1-wa;
+    a.x+=dx*df*wa;a.y+=dy*df*wa;b.x-=dx*df*wb;b.y-=dy*df*wb}
+   for(const p of sim.ps)if(p.y<.05){p.y=.05;p.px=p.x-(p.x-p.px)*.4}
+  }
+ }
+}
+function tick(dt,time){
+ if(mode=='build'){const o=.25+.15*Math.sin(time*3);for(const g of ghosts)g.material.opacity=o;if(sel)selMesh.scale.setScalar(.15+.03*Math.sin(time*6))}
+ if(mode=='test'){
+  te+=dt;let f=Math.min(1,te/3.6);
+  if(f>=plan.fail){f=plan.fail;setLoad(f);colorMembers(f);meter(f);collapse()}
+  else{setLoad(f);colorMembers(f);meter(f);if(f>=1){hold+=dt;if(hold>1.3)result(true)}}
+ }else if(mode=='collapse'){
+  tc+=dt;
+  if(sim)simStep();
+  if(tip){tip.om+=(9.81/(tip.h*.66))*Math.sin(tip.th+.04)*dt;tip.th+=tip.om*dt;if(tip.th>1.42){tip.th=1.42;tip.om*=-.25;if(Math.abs(tip.om)>.3)shake=.25}pivot.rotation.x=tip.th}
+  if(brk){brk.t+=dt;const a=Math.min(1,brk.t/.25)*.95;brk.d.lp.rotation.z=-a;brk.d.rp.rotation.z=a;brk.vy+=9.81*dt;brk.y=Math.max(-(brk.d.g.position.y),brk.y-brk.vy*dt);brk.d.br.position.y=brk.y;brk.d.br.rotation.z=Math.min(.5,brk.t*.8)}
+  place();if(tc>4.2)result(false);
+ }
+}
+function meter(f){$('#mPct').textContent=Math.round(f*100)+'%';$('#mBar').style.left='calc('+(Math.min(1,plan.a.mech?0:plan.a.maxU*f)*100)+'% - 2px)'}
+function result(ok){
+ mode='result';const c=costOf(st),inB=c<=M.budget;
+ if(M.free){
+  const rows=bom().map(([n,q])=>`<li><b>${q}</b> × ${n}</li>`).join('');
+  modal(ok?`<h2>Collaudo superato!</h2><div class="kv"><div><small>Preventivo</small><b>${eur(c)}</b></div><div><small>Tubo più sollecitato</small><b>${Math.round(plan.a.maxU*100)}%</b></div></div>
+   <p class="sub">Distinta materiali Villalta per il tuo ponteggio (due stilate, interna ed esterna):</p><ul>${rows}</ul>
+   <textarea id="bomTxt" hidden readonly rows="6" style="width:100%;font:14px Barlow,sans-serif;margin-bottom:10px">${bomText()}</textarea>
+   <div class="btns"><button data-a="copy">Copia la distinta</button><button data-a="edit">Modifica</button><button class="go" data-a="menu">Missioni</button></div>`
+   :`<h2>Crollo!</h2><div class="why">${plan.ev.msg}</div><p class="sub">Il carico è arrivato al ${Math.round(Math.min(1,plan.ev.f)*100)}% prima del cedimento.</p><div class="btns"><button data-a="menu">Missioni</button><button class="go" data-a="edit">Ripara il ponteggio</button></div>`);
+  return;
+ }
+ if(ok){
+  const s=!inB?0:c<=M.budget*.85?3:c<=M.budget*.92?2:1;
+  if(s){const b=store.get('b'+mi,null);if(!b||s>b.s||(s==b.s&&c<b.c))store.set('b'+mi,{s,c})}
+  modal(`<h2>${inB?'Collaudo superato!':'Regge, ma costa troppo'}</h2><div class="big">${stars(s)}</div>
+   <div class="kv"><div><small>Costo</small><b>${eur(c)}</b></div><div><small>Budget</small><b>${eur(M.budget)}</b></div><div><small>Tubo più sollecitato</small><b>${Math.round(plan.a.maxU*100)}%</b></div><div><small>Tavola più carica</small><b>${Math.round(plan.a.maxP*100)}%</b></div></div>
+   <p class="sub">${inB?(s<3?'Tre stelle sotto '+eur(Math.floor(M.budget*.85))+': togli quello che non lavora.':'Ponteggio da manuale: robusto e senza sprechi.'):'Sei '+eur(c-M.budget)+' sopra il budget. Alleggerisci la struttura.'}</p>
+   <div class="btns"><button data-a="edit">Migliora</button><button class="go" data-a="next">${mi<MISSIONS.length-1?'Prossima missione':'Fine: alle missioni'}</button></div>`);
+ }else{
+  modal(`<h2>Crollo!</h2><div class="why">${plan.ev.msg}</div><p class="sub">Il carico è arrivato al ${Math.round(Math.min(1,plan.ev.f)*100)}% prima del cedimento.${lastFail?' Il tubo che ha ceduto resta segnato in rosso.':''}</p>
+   <div class="btns"><button data-a="menu">Missioni</button><button class="go" data-a="edit">Ripara il ponteggio</button></div>`);
+ }
+}
+// ---------- modalità foto ----------
+let pdata=store.get('photo',null);
+const pset=store.get('pset',{fw:9,h:4,load:200,wind:200});
+function photoSetup(){
+ modal(`<h2>Il tuo cantiere</h2><p class="sub">Fotografa la facciata di fronte, da lontano, con la base del muro in fondo alla foto.</p>
+  <div class="btns" style="margin-bottom:10px"><label class="pbtn"><input type="file" accept="image/*" capture="environment" id="pCam" hidden>Scatta la foto</label><label class="pbtn"><input type="file" accept="image/*" id="pGal" hidden>Dalla galleria</label></div>
+  <img id="pPrev" alt="Anteprima della facciata" style="width:100%;max-height:200px;object-fit:contain;border-radius:10px;background:var(--chip);margin-bottom:10px${pdata?'':';display:none'}" src="${pdata||''}">
+  <label class="rg">Larghezza della facciata nella foto: <b id="vFw"></b><input type="range" id="pFw" min="4" max="13" step=".5" value="${pset.fw}"></label>
+  <label class="rg">Altezza del ponteggio: <b id="vH"></b><input type="range" id="pH" min="2" max="10" step="2" value="${pset.h}"></label>
+  <label class="rg">Carico di lavoro: <select id="pLoad"><option value="150">150 kg per campata (leggero)</option><option value="200">200 kg (intonaco, pittura)</option><option value="300">300 kg (muratura)</option></select></label>
+  <label class="rg">Vento: <select id="pWind"><option value="120">debole</option><option value="200">moderato</option><option value="260">forte</option></select></label>
+  <div class="btns"><button data-a="menu">Indietro</button><button class="go" data-a="pgo">Progetta il ponteggio</button></div>`);
+ $('#pLoad').value=pset.load;$('#pWind').value=pset.wind;
+ const upd=()=>{const fw=+$('#pFw').value,c=Math.max(1,Math.min(7,Math.round(fw/BAY)));$('#vFw').textContent=fw.toLocaleString('it-IT')+' m → '+c+' campate';$('#vH').textContent=$('#pH').value+' m ('+$('#pH').value/2+' livelli)'};
+ $('#pFw').oninput=$('#pH').oninput=upd;upd();
+ for(const id of ['#pCam','#pGal'])$(id).onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+   pdata=c.toDataURL('image/jpeg',.85);store.set('photo',pdata);const pv=$('#pPrev');pv.src=pdata;pv.style.display=''};im.onerror=()=>toast('Non riesco ad aprire questa immagine.');im.src=r.result};r.readAsDataURL(f)};
+}
+function photoGo(){
+ if(!pdata){toast('Prima scatta o scegli una foto.');return}
+ const fw=+$('#pFw').value,h=+$('#pH').value,ld=+$('#pLoad').value,wind=+$('#pWind').value;
+ const C=Math.max(1,Math.min(7,Math.round(fw/BAY))),L=h/2;
+ const old=store.get('pset',{});if(old.C!=C||old.L!=L)store.set('dfoto',null);
+ Object.assign(pset,{fw,h,load:ld,wind,C,L});store.set('pset',pset);
+ const im=new Image();im.onload=()=>{
+  $('#modal').hidden=true;
+  load(0,{t:'Il tuo cantiere',p:'Dalla tua foto',C,L,req:lv(L,0,C-1),load:ld,wind,pallet:null,ng:[],budget:Infinity,free:true,photo:pdata,fw,ar:im.height/im.width});
+ };im.src=pdata;
+}
+function bom(){
+ const n={mont:0,corr:0,diag:0},h={mont:0,corr:0,diag:0};
+ for(const k in st.mem){const m=st.mem[k],kd=kindOf(m.a,m.b);n[kd]++;if(m.h)h[kd]++}
+ const mn=[...montNodes(st)].filter(q=>+q.split(',')[1]>=1).length,bases=baseNodes(st).size;
+ const decks=Object.values(st.deck),dw=decks.filter(t=>!t).length,ds=decks.length-dw,ties=Object.keys(st.tie).length;
+ const cols={};for(const k in st.mem){const m=st.mem[k];if(kindOf(m.a,m.b)=='mont')cols[m.a[0]]=(cols[m.a[0]]||0)+1}
+ const spin=Object.values(cols).reduce((s,v)=>s+Math.max(0,v-1),0)*2;
+ const gOrt=(n.corr+h.corr)*4+mn*2,gGir=(n.diag+h.diag)*4;
+ return [['Montanti: tubo Ø48,3 da 2,00 m',n.mont*2],['Correnti: tubo Ø48,3 da 1,80 m',n.corr*2],['Diagonali: tubo Ø48,3 da 2,70 m',n.diag*2],['Traversi: tubo Ø48,3 da 1,20 m',mn],
+  ['Giunti ortogonali FAV3',gOrt],['Giunti girevoli FAV3',gGir],['Spinotti di giunzione',spin],['Basette regolabili',bases*2],
+  ['Tavole metalliche',ds],['Tavole da ponte in legno',dw],['Fermapiedi da 1,80 m',decks.length],['Parapetti di protezione da 1,80 m',decks.length*2],['Ancoraggi: gancio assiale e tubo di ancoraggio',ties]].filter(r=>r[1]>0);
+}
+function bomText(){return 'Distinta ponteggio Villalta – facciata '+M.fw+' m, '+M.C+' campate, h '+M.L*2+' m\n'+bom().map(([a,q])=>q+' × '+a).join('\n')+'\nPreventivo gioco: '+eur(costOf(st))}
+
+// ---------- catalogo ----------
+const CATS=['Ponteggi','Puntelli','Solai','Casseforme','Sicurezza','Attrezzatura','Macchine'];
+const P='https://www.villaltasrl.it/it/prodotti/';
+const CAT=[
+ {n:'Ponteggio a perni MERCURY',c:'Ponteggi',img:['mercury'],s:'Telaio a portale a 6 piolini, carico 300 kg/m² (classe 4).',sp:['Telaio a portale simmetrico a 6 piolini in acciaio S235JRH','Passo 1800 mm, profondità 1050 mm, altezza 2000 mm, tubi Ø48,3 mm','Carico massimo 300 kg/m² (classe 4)','Interasse correnti 1800 mm, diagonali 2122 mm','Schemi corrente e spondina oppure corrente e diagonale','Verniciato marrone RAL 8015 o zincato a caldo'],u:'ponteggi/ponteggio-a-perni-mercury/',g:'Telai nel magazzino del cantiere'},
+ {n:'Ponteggio a perni METEOR',c:'Ponteggi',img:['meteor'],s:'Telaio ad H a 6 piolini con traverso irrigidito.',sp:['Telaio ad H simmetrico a 6 piolini in acciaio S235JRH','Traverso irrigidito da due tubi a 45° a 1 m da terra','Passo 1800 mm, profondità 1050 mm, altezza 2000 mm','Carico massimo 300 kg/m²','Autorizzazione ministeriale 5657/PR/OP/PONT/V del 07.07.2004','Verniciato RAL 8015 o zincato a caldo'],u:'ponteggi/ponteggio-a-perni-meteor/'},
+ {n:'Ponteggio a boccole ROCKET',c:'Ponteggi',img:['rocket'],s:'12 boccole piane e 8 raggiate, carico 300 kg/m².',sp:['Telaio a portale con 12 boccole piane e 8 boccole raggiate','Correnti, correntini e diagonali con pippe in acciaio forgiato','Passo 1800 mm, profondità 1050 mm, altezza 2000 mm, Ø48,3 mm','Interasse correnti 1725 mm, diagonali 2020 mm, correntini 1050 mm','Carico massimo 300 kg/m²','Verniciato RAL 8015 o zincato a caldo'],u:'ponteggi/ponteggio-a-boccole-rocket/'},
+ {n:'Ponteggio a tubi e giunti',c:'Ponteggi',img:['tubogiunto'],s:'Tubi Ø48,3 zincati e giunti FAV3.',sp:['Tubi Ø48,3 mm, spessore 3,20 mm, acciaio S235JRH','Zincatura a caldo minimo 40 µm, lunghezze da 20 a 600 cm','Giunti secondo UNI EN 74, zincatura elettrolitica e tropicalizzazione minimo 8 µm','Giunti marchiati FAV3'],u:'ponteggi/ponteggio-a-tubi-e-giunti/',g:'È il sistema che costruisci nel gioco'},
+ {n:'Accessori per ponteggi',c:'Ponteggi',img:['accessori','tavole','basetta','mensola'],s:'Tavole, basette, mensole, parapetti, travi tralicciate.',sp:['Telai e mezzi telai; correnti, correntini, diagonali e spondine','Tavole metalliche con o senza botola di accesso','Fermapiedi 1,00 e 1,80 m; parapetti 1,00, 1,80 e 2,00 m','Mensole 0,55, 1,05 e 1,50 m con puntoni','Basette fisse e regolabili 33, 50, 70 e 100 cm; inclinabili 50 cm','Ganci assiali e tubi di ancoraggio; travi tralicciate 2, 3 e 4 m','Soluzioni per passo carraio, spinotti di giunzione, scale, reti'],u:'ponteggi/accessori-per-ponteggi/',g:'Tavole, basette, fermapiedi, parapetti e ancoraggi'},
+ {n:'Puntelli italiani',c:'Puntelli',img:['piastra','forca','croce'],s:'A piastra, a forca e a croce, marrone RAL 8015.',sp:['Puntello a piastra: standard italiano a doppia piastra','Puntello a forca: testa a forca saldata per travi in legno','Puntello a croce: testa fissa a croce saldata al tubo interno','Verniciatura a immersione RAL 8015 (test ASTM D2247-87)'],u:'puntelli-telescopici-per-edilizia/puntelli-italiani/',g:'Tre puntelli in piedi nel cantiere'},
+ {n:'Puntelli TP tira-spingi',c:'Puntelli',img:['tp'],s:'Push-pull per casseforme e piombature.',sp:['Versioni: standard, Classe B ad alta portata, piombatore a doppio braccio, da 10 metri','Ghiera filettata per la regolazione fine','Gancio di sicurezza nei fori ogni 100 mm','Acciaio S235JRH, verniciato RAL 8015; zincatura su richiesta'],u:'puntelli-telescopici-per-edilizia/puntelli-tp-tira-spingi-push-pull/',g:'Reggono la casseforma VILL10'},
+ {n:'Puntelli certificati DIN EN 1065',c:'Puntelli',img:['din'],s:'Classi da A a E, fino a 35 kN.',sp:['Classi A, B, C, D ed E, fino a 35 kN','Tubi in S235JR, S275JR o S355JR','Regolazione con ghiera HPE o manicotto','Distanza antitaglio minimo 100 mm, sganciatore rapido a richiesta','Verniciati RAL 8015 o zincati a caldo'],u:'puntelli-telescopici-per-edilizia/puntelli-certificati-din-en-1065/'},
+ {n:'Torre di puntellazione modulare',c:'Puntelli',img:['torre'],s:'Fino a 12 m, verde RAL 6001 o zincata.',sp:['Altezze da 1,75–2,30 m fino a 11,75–12,30 m','Telaio base e testa, basi regolabili, forche regolabili a 4 vie','Telai sovrapponibili e diagonali in numero secondo l’altezza','Peso da 93,72 a 370,92 kg','Verde RAL 6001 lucido o zincata a caldo','Provata a collasso presso l’Università di Udine'],u:'puntelli-telescopici-per-edilizia/torre-di-puntellazione-modulare/',g:'Nel cantiere, accanto al solaio'},
+ {n:'Accessori per puntelli',c:'Puntelli',img:['forca4','contpuntelli'],s:'Forche, basi, snodi, cancelletti, contenitori.',sp:['Forca a 4 punte e accessori per il posizionamento rapido','Supporti e stabilizzatori, basette','Accessori per unione e regolazione, doppio snodo','Cancelletti e contenitori per puntelli'],u:'puntelli-telescopici-per-edilizia/accessori-per-puntelli/'},
+ {n:'Solaio EASYDECK',c:'Solai',img:['easydeck'],s:'Pannelli 150 × 112,5 cm su teste cadenti.',sp:['Pannelli in configurazione standard 150 × 112,5 cm','Multistrato di betulla 9 mm, anche plastificato','Teste cadenti o fisse su puntelli in acciaio ad alta portata','Compensazioni in legno ridotte al minimo, accessori per pilastri e testate','Per solette fino a 30 cm'],u:'solai/solaio-easydeck/',g:'Solaio dimostrativo nel cantiere'},
+ {n:'Trave in legno H20',c:'Solai',img:['solaiotravi'],s:'Da 290 a 590 cm, 5 kg/m.',sp:['Lunghezze 290, 390, 490 e 590 cm, misure intermedie a richiesta','Peso 5 kg/m, tappi di protezione in plastica alle estremità','E = 1030 kN/cm², J = 4383 cm⁴','Taglio ammissibile 11,0 kN, momento ammissibile 5,0 kNm','Pacchi da 50 travi, calcolo secondo DIN 4421'],u:'solai/trave-in-legno-h20-per-solai/',g:'Fascio di travi nel cantiere'},
+ {n:'Cassaforma a telaio VILL10',c:'Casseforme',img:['cassaforma'],s:'Telaio in acciaio o alluminio, made in Italy.',sp:['Cassaforma verticale a telaio','Telaio in acciaio o in alluminio','Progettata e prodotta in Italia'],u:'casseforme/casseforme-verticali/',g:'Pannello puntellato nel cantiere'},
+ {n:'Cassaforma leggera VILL8',c:'Casseforme',img:['vill8'],s:'Telaio in acciaio e multistrato 12 mm.',sp:['Cassaforma leggera a telaio con maniglie di collegamento integrate','Telaio in acciaio e multistrato di betulla 12 mm','Adatta anche a pilastri'],u:'casseforme/casseforme-verticali/'},
+ {n:'Casseforme in plastica',c:'Casseforme',img:['plastica'],s:'Per pilastri quadrati, rettangolari e circolari.',sp:['Sistemi modulari per pilastri quadrati, rettangolari e circolari','Giunzione con maniglia','Plastica ABS riciclata, leggera'],u:'casseforme/casseforme-in-plastica/'},
+ {n:'Casseforme artigianali e accessori',c:'Casseforme',img:['artigianali'],s:'Pannelli a tre strati, morsetti e strettoi.',sp:['Pannelli gialli a tre strati da 27 mm','Giropilastri zincati, cravatte e cunei per pilastri','Strettoi per fondazioni, morsetti a martello 35×8','Morsetti a cuneo e a molla, distanziatori e staffe angolari'],u:'casseforme/casseforme-artigianali-e-accessori/'},
+ {n:'Barriere mobili per cantiere',c:'Sicurezza',img:['barriere'],s:'Rete elettrosaldata, basamenti in cemento o plastica.',sp:['Barriere 200 × 350, 200 × 220 e 120 × 350 cm','Porte 200 × 120 e 120 × 120 cm, barriera con porta integrata','Rete elettrosaldata Ø3,8 / 34 mm, telaio Ø42 mm, correnti Ø30/33 mm','Basamenti in cemento armato o plastica a 6 fori','Zincate a caldo o prezincate'],u:'barriere-per-cantiere/barriere-mobili-per-cantiere/',g:'Recinzione del cantiere'},
+ {n:'Barriere chiuse con lamiera grecata',c:'Sicurezza',img:['barrchiuse'],s:'Pannelli ciechi in lamiera grecata.',sp:['Recinzione cieca con pannelli in lamiera grecata','Telaio tubolare zincato'],u:'barriere-per-cantiere/'},
+ {n:'Transenne',c:'Sicurezza',img:['transenna','transplast'],s:'Metalliche zincate o in HDPE.',sp:['Transenne metalliche zincate','Transenne in polietilene ad alta densità (HDPE)'],u:'transenne/',g:'Sulla strada davanti al cantiere'},
+ {n:'Parapetti provvisori',c:'Sicurezza',img:['parapetti'],s:'Per solai, cordoli e tetti inclinati.',sp:['Parapetto universale 80 cm','Parapetto sottomensola tassellabile','Parapetto a mensola calpestabile 12–62 cm','Parapetto per cordolo 8–30 e 8–50 cm','Parapetto per tetto inclinato (PTI)','Zincatura a caldo'],u:'parapetti-provvisori-da-cantiere/',g:'PTI sulla gronda del palazzo'},
+ {n:'Contenitori per stoccaggio',c:'Attrezzatura',img:['contenitori'],s:'Per puntelli, telai, impalcati, barriere.',sp:['Per puntelli: 50/70 o 100 pezzi','Per pannelli fino a 50, impalcati 40, telai fino a 39','Per barriere 25 pezzi, transenne 22 (acciaio) o 20 (HDPE)','Vill-Bag pieghevole e modulare, giallo RAL 1003','Verniciati RAL 8015 o zincati a caldo'],u:'contenitori-per-stoccaggio-e-movimentazione/',g:'Contenitori per telai e puntelli'},
+ {n:'Scarica detriti',c:'Attrezzatura',img:['scarica'],s:'Tramoggia, tubi e supporto per il ponteggio.',sp:['Tramoggia stampata a rotazione','Supporto per tramoggia pieghevole da agganciare al ponteggio','Tubo in polietilene lineare a media densità','Anello di supporto con 8 trapezi'],u:'scarica-detriti/',g:'Accanto al ponteggio, con il Vill-Bag'},
+ {n:'Cavalletti edili regolabili',c:'Attrezzatura',img:['cavalletti'],s:'Estensibili o a due piedi, fino a 190 cm.',sp:['Cavalletto estensibile 200/380 cm, altezza 85–150 cm','Cavalletto a due piedi con ferro a T, 110–190 cm','Cavalletto a due piedi con tubo, 110–190 cm'],u:'cavalletti-edili-regolabili/',g:'Nel cantiere con una tavola da lavoro'},
+ {n:'Autobetoniere',c:'Macchine',img:['autobet'],s:'Autobetoniere per il calcestruzzo in cantiere.',sp:['Autobetoniere per produrre e trasportare calcestruzzo'],u:'macchine-e-monoblocchi-da-cantiere/',g:'Sulla strada'},
+ {n:'Betoniere',c:'Macchine',img:['betoniere'],s:'Betoniere da cantiere.',sp:['Betoniere a bicchiere e a inversione'],u:'macchine-e-monoblocchi-da-cantiere/',g:'Nel cantiere'},
+ {n:'Benne e cassoni',c:'Macchine',img:['benna'],s:'Benne per calcestruzzo e cassoni.',sp:['Benna conica per calcestruzzo a scarico centrale','Cassoni per il cantiere'],u:'macchine-e-monoblocchi-da-cantiere/'},
+ {n:'Cesoie, combinati e piegaferro',c:'Macchine',img:['cesoie'],s:'Per tagliare e piegare il ferro.',sp:['Cesoie, macchine combinate e piegaferro per armature'],u:'macchine-e-monoblocchi-da-cantiere/'},
+ {n:'Convertitori e vibratori',c:'Macchine',img:['convert'],s:'Per vibrare il calcestruzzo.',sp:['Convertitori di frequenza e aghi vibranti'],u:'macchine-e-monoblocchi-da-cantiere/'},
+ {n:'Elevatori elettrici e diesel',c:'Macchine',img:['elevatore'],s:'Per sollevare i materiali.',sp:['Elevatori elettrici e diesel per il sollevamento dei materiali'],u:'macchine-e-monoblocchi-da-cantiere/'},
+ {n:'Monoblocchi prefabbricati',c:'Macchine',img:['monoblocchi'],s:'Uffici e spogliatoi su misura.',sp:['Soluzioni modulari per cantieri e uffici','Dimensioni, spessori e finiture su progetto'],u:'macchine-e-monoblocchi-da-cantiere/',g:'Ufficio di cantiere'},
+ {n:'Transpallet manuali',c:'Macchine',img:['transpallet'],s:'Per spostare i bancali.',sp:['Transpallet manuali per la movimentazione dei bancali'],u:'macchine-e-monoblocchi-da-cantiere/',g:'Sotto il bancale di mattoni'}
+];
+let catF='Tutti',catQ='';
+function catalog(){$('#catv').hidden=false;$('#catv').scrollTop=0;catDraw();LST.load().then(()=>{if(!$('#catv').hidden)catDraw()})}
+function catDraw(){
+ $('#catChips').innerHTML=['Tutti',...CATS].map(c=>`<button class="chip${c==catF?' on':''}" data-c="${c}">${c}</button>`).join('');
+ const ws=catQ.trim().toLowerCase().split(/\s+/).filter(Boolean).map(w=>w.length>4?w.slice(0,-1):w),l=CAT.map((p,i)=>[p,i]).filter(([p])=>{if(catF!='Tutti'&&p.c!=catF)return false;const t=(p.n+' '+p.c+' '+p.s+' '+p.sp.join(' ')+' '+(p.g||'')).toLowerCase();return ws.every(w=>t.includes(w))});
+ $('#catN').textContent=l.length+(l.length==1?' prodotto':' prodotti');
+ $('#catG').innerHTML=l.length?l.map(([p,i])=>`<button class="pc" data-k="${i}"><img src="img/${p.img[0]}.jpg" alt="${p.n}" loading="lazy" width="560" height="560"><span class="pt"><b>${p.n}</b><small>${p.s}</small>${priceTag(p)}${p.g?'<em>Nel gioco</em>':''}</span></button>`).join(''):'<p class="none">Nessun prodotto trovato. Prova un’altra parola.</p>';
+}
+function catOpen(i){const p=CAT[i];curCat=i;
+ modal(`<div class="gal">${p.img.map(k=>`<img src="img/${k}.jpg" alt="${p.n}">`).join('')}</div>${p.img.length>1?`<p class="gdots">Scorri per ${p.img.length} foto</p>`:''}
+  <p class="sub" style="margin:10px 0 2px">${p.c}</p><h2>${p.n}</h2><ul class="spl">${p.sp.map(x=>`<li>${x}</li>`).join('')}</ul>
+  <div class="prb" id="prBox">${priceBlock(p)}</div>
+  ${p.g?`<p class="hint"><b>Nel gioco:</b> ${p.g}</p>`:''}
+  <p><a class="lnk" href="${P+p.u}" target="_blank" rel="noopener">Apri la scheda su villaltasrl.it</a></p>
+  <div class="btns"><button class="go" data-a="x">Chiudi</button></div>`)}
+$('#catBack').onclick=()=>{$('#catv').hidden=true};
+$('#catQ').addEventListener('input',e=>{catQ=e.target.value;catDraw()});
+$('#catChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){catF=b.dataset.c;catDraw()}});
+$('#catG').addEventListener('click',e=>{const b=e.target.closest('.pc');if(b)catOpen(+b.dataset.k)});
+
+// ---------- listino prezzi ----------
+let curCat=-1;
+const pid=p=>p.img[0];
+const UNITS=['cad.','al metro','al m²','al kg','a pacco','a corpo'],NUNITS=['al giorno','a settimana','al mese'];
+const eur2=n=>'€ '+Number(n).toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2});
+const LST={map:{},loaded:false,
+ async load(){await PJ.init();let m=null;try{if(PJ.raw){const sn=await withTO(PJ.raw.collection('listino').get(),10000);m={};sn.docs.forEach(d=>{const v=d.data();if(v&&typeof v.id=='string')m[v.id]=v})}}catch(e){}
+  this.map=m||store.get('listino',{});this.loaded=true;
+  const ts=Object.values(this.map).map(v=>+v.t||0),mx=Math.max(0,...ts);$('#catLst').textContent=mx?'Listino aggiornato al '+new Date(mx).toLocaleDateString('it-IT')+' · prezzi IVA esclusa':'Prezzi su richiesta: chiama Villalta per un preventivo.'},
+ async save(id,v){await PJ.init();if(PJ.raw)await withTO(PJ.raw.doc('listino/'+id).set(v),15000);else{const m=store.get('listino',{});m[id]=v;store.set('listino',m)}this.map[id]=v},
+ async del(id){await PJ.init();if(PJ.raw)await withTO(PJ.raw.doc('listino/'+id).delete(),15000);else{const m=store.get('listino',{});delete m[id];store.set('listino',m)}delete this.map[id]}
+};
+const okNum=v=>typeof v=='number'&&isFinite(v)&&v>=0;
+function priceTag(p){const v=LST.map[pid(p)];if(v&&okNum(v.p))return `<span class="pr">${eur2(v.p)} <i>+ IVA · ${esc(UNITS.includes(v.u)?v.u:'cad.')}</i></span>`;
+ if(v&&okNum(v.n))return `<span class="pr">Noleggio ${eur2(v.n)} <i>${esc(NUNITS.includes(v.nu)?v.nu:'al giorno')}</i></span>`;return '<span class="pr ask">Prezzo su richiesta</span>'}
+function priceBlock(p){const v=LST.map[pid(p)]||{};const rows=[];
+ if(okNum(v.p))rows.push(`<div><small>Vendita</small><b>${eur2(v.p)}</b><span>+ IVA · ${esc(UNITS.includes(v.u)?v.u:'cad.')}</span></div>`);
+ if(okNum(v.n))rows.push(`<div><small>Noleggio</small><b>${eur2(v.n)}</b><span>+ IVA · ${esc(NUNITS.includes(v.nu)?v.nu:'al giorno')}</span></div>`);
+ return (rows.length?`<div class="kv">${rows.join('')}</div>`+(v.x?`<p class="ctl">${esc(v.x)}</p>`:''):`<p class="ask2"><b>Prezzo su richiesta.</b> Per un preventivo: +39 049 9425577 · info@villaltasrl.it</p>`)+`<button class="edp" data-a="predit">${rows.length?'Modifica il prezzo':'Aggiungi il prezzo'}</button>`}
+function priceForm(p){const v=LST.map[pid(p)]||{};const n=x=>okNum(x)?String(x).replace('.',','):'';
+ $('#prBox').innerHTML=`<form id="prF"><label class="rg">Prezzo di vendita in €, IVA esclusa<input id="prP" inputmode="decimal" autocomplete="off" placeholder="es. 12,50" value="${n(v.p)}"></label>
+  <label class="rg">Unità<select id="prU">${UNITS.map(u=>`<option${u==v.u?' selected':''}>${u}</option>`).join('')}</select></label>
+  <label class="rg">Noleggio in €, IVA esclusa (facoltativo)<input id="prN" inputmode="decimal" autocomplete="off" placeholder="es. 0,80" value="${n(v.n)}"></label>
+  <label class="rg">Periodo del noleggio<select id="prNU">${NUNITS.map(u=>`<option${u==v.nu?' selected':''}>${u}</option>`).join('')}</select></label>
+  <label class="rg">Nota (facoltativa)<input id="prX" maxlength="80" autocomplete="off" placeholder="es. prezzo minimo 50 pezzi" value="${esc(v.x||'')}"></label>
+  <div class="btns"><button type="button" data-a="prdel">Togli il prezzo</button><button class="go" type="submit">Salva il prezzo</button></div><p class="ctl" id="prMsg">${PJ.raw?'Lo vede chiunque apra il gioco. Lo possono cambiare solo tu e chi inviti come editor.':'Si salva su questo dispositivo.'}</p></form>`;$('#prP').focus()}
+async function priceSave(){const p=CAT[curCat];if(!p)return;const num=id=>{const t=$(id).value.trim().replace(/\s|€/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.');return t===''?null:Number(t)};
+ const pv=num('#prP'),nv=num('#prN'),msg=$('#prMsg');
+ if((pv!==null&&!okNum(pv))||(nv!==null&&!okNum(nv))){msg.textContent='Scrivi un numero, per esempio 12,50.';return}
+ if(pv===null&&nv===null){msg.textContent='Scrivi almeno il prezzo di vendita o di noleggio.';return}
+ const v={id:pid(p),t:Date.now(),u:$('#prU').value,nu:$('#prNU').value,x:$('#prX').value.trim().slice(0,80)};if(pv!==null)v.p=Math.round(pv*100)/100;if(nv!==null)v.n=Math.round(nv*100)/100;
+ msg.textContent='Salvataggio…';
+ try{await LST.save(pid(p),v);$('#prBox').innerHTML=priceBlock(p);catDraw();LST.load().then(catDraw);toast('Prezzo salvato.')}catch(e){msg.textContent='Non è stato salvato: solo chi gestisce il gioco può cambiare i prezzi. Riprova più tardi se sei tu.'}}
+async function priceDel(){const p=CAT[curCat];if(!p)return;try{await LST.del(pid(p));$('#prBox').innerHTML=priceBlock(p);catDraw();toast('Prezzo tolto.')}catch(e){const m=$('#prMsg');if(m)m.textContent='Non è stato possibile togliere il prezzo.'}}
+
+function finSel(){return `<label class="rg">Finitura dei tubi<select id="fin"><option value="zinc"${fin=='zinc'?' selected':''}>Zincata a caldo</option><option value="ral"${fin=='ral'?' selected':''}>Verniciata marrone RAL 8015</option></select></label>`}
+
+// ---------- progetti salvati ----------
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const withTO=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('tempo scaduto')),ms))]);
+let curPj=null,PJL=[];
+const PJ={tried:null,db:null,raw:null,base:'',assets:null,
+ init(){if(!this.tried)this.tried=(async()=>{try{if(typeof claude=='undefined'||!claude.use)return;
+   const [db,u,as]=await withTO(Promise.all([claude.use('db'),claude.use('user'),claude.use('assets')]),12000);this.assets=as||null;this.raw=db||null;
+   if(db&&u){const id=await u.id();if(id){this.db=db;this.base='data/users/'+id}}}catch(e){}})();return this.tried},
+ local(){return store.get('pj',[])},
+ async list(){await this.init();if(this.db){const sn=await this.db.collection(this.base).get();return sn.docs.map(d=>Object.assign({},d.data(),d.id?{id:d.id}:{})).filter(x=>x.id)}return this.local()},
+ async put(p){await this.init();if(this.db){await this.db.doc(this.base+'/'+p.id).set(p);return}
+  const l=this.local().filter(x=>x.id!=p.id);l.push(p);try{localStorage.setItem('vp1_pj',JSON.stringify(l))}catch(e){throw new Error('memoria piena, elimina qualche progetto')}},
+ async del(id){await this.init();if(this.db)await this.db.doc(this.base+'/'+id).delete();else{try{localStorage.setItem('vp1_pj',JSON.stringify(this.local().filter(x=>x.id!=id)))}catch(e){}}}
+};
+PJ.init();
+function dataBlob(u){const [h,b]=u.split(','),bin=atob(b),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:(h.match(/data:([^;]+)/)||[])[1]||'image/jpeg'})}
+function shrink(src,max,q){return new Promise((ok,ko)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',q))};im.onerror=()=>ko(new Error('foto non leggibile'));im.src=src})}
+function saveDlg(){
+ const def=curPj?curPj.name:(M.free?'Cantiere':M.t)+' – '+new Date().toLocaleDateString('it-IT');
+ modal(`<h2>Salva il progetto</h2><p class="sub">${M.free?'Il tuo cantiere':esc(M.t)} · preventivo ${eur(costOf(st))}</p>
+  <form id="svF"><label class="rg">Nome del progetto (per esempio cliente e indirizzo)<input id="svN" maxlength="60" autocomplete="off" value="${esc(def)}"></label>
+  <div class="btns"><button type="button" data-a="x">Annulla</button>${curPj?'<button type="button" data-a="svnew">Salva come nuovo</button><button class="go" type="submit">Aggiorna questo</button>':'<button class="go" type="submit">Salva</button>'}</div></form>
+  <p class="ctl" id="svMsg">${PJ.db?'Si salva nel tuo account Claude: lo ritrovi anche da altri dispositivi.':'Si salva su questo dispositivo.'}</p>`);
+}
+async function doSave(id){
+ const name=(($('#svN')||{}).value||'').trim()||'Progetto senza nome',msg=$('#svMsg');msg.textContent='Salvataggio…';
+ try{await PJ.init();const now=Date.now();
+  const p={id:id||('p'+now.toString(36)+Math.random().toString(36).slice(2,7)),name,updated:now,created:(id&&curPj&&curPj.created)||now,kind:M.free?'foto':'missione',mi:M.free?-1:mi,st:JSON.stringify(st),fin,cost:costOf(st)};
+  if(M.free){p.setup={fw:M.fw,ar:M.ar,C:M.C,L:M.L,load:M.load,wind:M.wind};
+   if(M.photoId)p.photoId=M.photoId;
+   else if(PJ.assets&&PJ.db){const r=await withTO(PJ.assets.upload(dataBlob(M.photo.startsWith('data:')?M.photo:await shrink(M.photo,1280,.85))),30000);p.photoId=r.id;M.photoId=r.id}
+   else p.photoData=await shrink(M.photo,900,.72)}
+  await withTO(PJ.put(p),15000);curPj={id:p.id,name:p.name,created:p.created};$('#mName').textContent=p.name;$('#modal').hidden=true;toast('Progetto «'+p.name+'» salvato.');
+ }catch(e){msg.textContent='Non sono riuscito a salvare ('+(e&&e.message||'errore')+'). Riprova.'}
+}
+async function projList(){
+ modal(`<h2>I miei progetti</h2><p class="sub" id="pjS">Carico i progetti…</p><div id="pjL"></div><div class="btns"><button class="go" data-a="x">Chiudi</button></div>`);
+ let l;try{l=await withTO(PJ.list(),10000)}catch(e){$('#pjS').textContent='Non riesco a leggere i progetti adesso. Riprova tra poco.';return}
+ l.sort((a,b)=>(+b.updated||0)-(+a.updated||0));PJL=l;
+ $('#pjS').textContent=l.length?l.length+(l.length==1?' progetto':' progetti')+(PJ.db?' nel tuo account':' su questo dispositivo'):'Nessun progetto salvato. Apri una missione o «Il tuo cantiere» e tocca «Salva».';
+ $('#pjL').innerHTML=l.map(p=>`<div class="pj" data-id="${esc(p.id)}"><div class="pjt"><b>${esc(p.name)}</b><small>${p.kind=='foto'?'Dal tuo cantiere'+(p.setup?' · '+esc(p.setup.C)+' campate, h '+esc(p.setup.L*2)+' m':''):esc((MISSIONS[p.mi]||{}).t||'Missione')} · ${eur(+p.cost||0)} · ${new Date(+p.updated||0).toLocaleDateString('it-IT')}</small></div>
+  <div class="pjb"><button class="go" data-p="open">Apri</button><button data-p="dup">Duplica</button><button data-p="ren">Rinomina</button><button data-p="del">Elimina</button></div></div>`).join('');
+}
+async function pjAct(a,id,btn){
+ const p=PJL.find(x=>x.id==id);if(!p)return;const row=btn.closest('.pj');
+ try{
+  if(a=='open'){$('#modal').hidden=true;openPj(p)}
+  else if(a=='dup'){const now=Date.now();btn.textContent='…';await withTO(PJ.put(Object.assign({},p,{id:'p'+now.toString(36)+Math.random().toString(36).slice(2,7),name:p.name+' (copia)',created:now,updated:now})),15000);projList()}
+  else if(a=='ren'){const t=row.querySelector('.pjt');t.innerHTML=`<input class="ren" maxlength="60" value="${esc(p.name)}" aria-label="Nuovo nome">`;t.querySelector('input').focus();btn.textContent='Ok';btn.dataset.p='renok'}
+  else if(a=='renok'){const v=row.querySelector('.ren').value.trim();if(!v)return;btn.textContent='…';await withTO(PJ.put(Object.assign({},p,{name:v,updated:Date.now()})),15000);if(curPj&&curPj.id==p.id){curPj.name=v;$('#mName').textContent=v}projList()}
+  else if(a=='del'){btn.textContent='Conferma';btn.dataset.p='delok';btn.classList.add('warn')}
+  else if(a=='delok'){btn.textContent='…';await withTO(PJ.del(p.id),15000);
+   if(p.photoId&&PJ.assets&&!PJL.some(x=>x.id!=p.id&&x.photoId==p.photoId)){try{await PJ.assets.delete(p.photoId)}catch(e){}}
+   if(curPj&&curPj.id==p.id)curPj=null;projList()}
+ }catch(e){toast('Operazione non riuscita: '+(e&&e.message||'errore'))}
+}
+function openPj(p){
+ let s;try{s=JSON.parse(p.st||'null')}catch(e){s=null}if(!s||!s.mem){toast('Questo progetto non si può aprire.');return}
+ if(p.fin=='zinc'||p.fin=='ral'){fin=p.fin;applyFin()}
+ if(p.kind=='foto'){const S=p.setup||{},src=p.photoId?'/_blob/'+encodeURIComponent(p.photoId):p.photoData;
+  if(!src||!S.C){toast('Manca la foto di questo progetto.');return}
+  load(0,{t:'Il tuo cantiere',p:'Dalla tua foto',C:+S.C,L:+S.L,req:lv(+S.L,0,S.C-1),load:+S.load,wind:+S.wind,pallet:null,ng:[],budget:Infinity,free:true,photo:src,photoId:p.photoId||null,fw:+S.fw,ar:+S.ar||.75},s,p)}
+ else if(MISSIONS[p.mi])load(p.mi,null,s,p);
+}
+
+function backToBuild(){mode='build';ovl.visible=true;$('#bot').classList.remove('lock');$('#meter').hidden=true;rebuild();resetColors();hud()}
+
+let last=performance.now();
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(mode=='menu')return;tick(dt,now/1000);updCam();R.render(scene,cam)}
+window.vpBack=()=>{if(!$('#modal').hidden){$('#modal').hidden=true;if(mode=='result')backToBuild();return true}if(!$('#catv').hidden){$('#catv').hidden=true;return true}if(mode!='menu'){showMenu();return true}return false};
+showMenu();requestAnimationFrame(loop);
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
