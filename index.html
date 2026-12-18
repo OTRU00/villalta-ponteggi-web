@@ -202,6 +202,11 @@ button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 #mcard input.ren,#mcard .rg input:not([type]){border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--chip);color:inherit;width:100%;min-height:44px;font:16px Barlow,sans-serif}
 .pj{background:var(--chip);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:grid;gap:8px}.pj b{display:block;font-size:16px}.pj small{color:var(--mut);font-size:13px}
 .pjb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.pjb button{background:var(--pan);padding:0 6px;font-size:14px}.pjb .go{background:var(--or);color:var(--on)}.pjb .warn{background:#d8342a;color:#fff}
+.hs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:0 0 12px}
+.hc{display:grid;justify-items:center;gap:4px;background:var(--chip);border:2px solid transparent;border-radius:12px;padding:8px 6px;font-size:13px;line-height:1.15;text-align:center}
+.hc svg{width:72px;height:53px}.hc b{font-weight:600}.hc.on{border-color:#111;background:light-dark(#fbf1d2,#3a3320)}
+#mcard .ck{display:flex;align-items:center;gap:10px;min-height:44px}#mcard .ck input{width:22px;height:22px;margin:0;accent-color:#dcb840;min-height:0;display:inline}
+#mcard .mlst{display:grid;gap:8px;margin:0 0 12px}#mcard .mlst .mi{box-shadow:0 2px 0 #111}
 #mcard .why{background:light-dark(#fdecea,#3b2321);border-radius:10px;padding:10px 12px;margin:10px 0 14px}
 </style>
 <div id="modal" hidden><div id="mcard"></div></div>
@@ -238,7 +243,7 @@ function costOf(st){
   return c;
 }
 
-function isReq(M,i,j){return M.req.some(r=>r[0]==i&&r[1]==j)}
+function isReq(M,i,j){if(M.allDecks)return true;return M.req.some(r=>r[0]==i&&r[1]==j)}
 function deckLoadKg(M,i,j){let kg=isReq(M,i,j)?M.load:0;if(M.pallet&&M.pallet.i==i&&M.pallet.j==j)kg+=M.pallet.kg;return kg}
 
 // controllo ancoraggi (ribaltamento)
@@ -258,7 +263,7 @@ function tieCheck(st){
   return bad;
 }
 
-function solve(st,M,memKeys){
+function solve(st,M,memKeys,fac){
   const keys=memKeys||Object.keys(st.mem);
   const idx={},nodes=[];
   for(const k of keys){const m=st.mem[k];for(const p of [m.a,m.b]){const q=nk(...p);if(!(q in idx)){idx[q]=nodes.length;nodes.push(p)}}}
@@ -279,6 +284,7 @@ function solve(st,M,memKeys){
     for(const x of [i,i+1]){const q=nk(x,j);if(q in idx)F[2*idx[q]+1]-=f}
   }
   for(let i=0;i<n;i++){F[2*i]+=0.025*Math.abs(F[2*i+1])+(mont.has(i)?M.wind:0)+20;K[(2*i)*D+2*i]+=1;K[(2*i+1)*D+2*i+1]+=1}
+  if(fac&&fac!==1)for(let i=0;i<D;i++)F[i]*=fac;
   for(let i=0;i<n;i++)if(nodes[i][1]==0)for(const d of [2*i,2*i+1]){for(let j=0;j<D;j++){K[d*D+j]=0;K[j*D+d]=0}K[d*D+d]=1;F[d]=0}
   // Gauss con pivot
   const A=K,b=F;
@@ -313,10 +319,10 @@ function analyze(st,M){
 }
 
 // crollo a cascata al carico pieno
-function cascade(st,M){
+function cascade(st,M,fac){
   let keys=Object.keys(st.mem);const broken=[];let r;
   for(let it=0;it<15;it++){
-    r=solve(st,M,keys);if(r.mech)break;
+    r=solve(st,M,keys,fac);if(r.mech)break;
     const over=keys.filter(k=>utilOf(st,k,r.N[k])>1);
     if(!over.length)break;
     broken.push(...over);keys=keys.filter(k=>!over.includes(k));
@@ -330,8 +336,8 @@ function testPlan(st,M){
   const ev=[];
   if(a.tieBad.length)ev.push({f:0.35,type:'tip',msg:'Il ponteggio si ribalta: mancano ancoraggi alla facciata (colonna '+(a.tieBad[0]+1)+').'});
   if(a.mech)ev.push({f:0.06,type:'mech',msg:'Struttura labile: ondeggia e crolla. Servono diagonali (almeno una per ogni piano) e correnti a ogni livello.'});
-  if(a.maxU>1)ev.push({f:1/a.maxU,type:'mem',msg:memMsg(st,a.worst,a.N[a.worst])});
-  if(a.maxP>1)ev.push({f:1/a.maxP,type:'plank',msg:'Si spezza la '+DECK[st.deck[a.worstP]].n.toLowerCase()+' (portata '+DECK[st.deck[a.worstP]].cap+' kg) sotto '+deckLoadKg(M,...a.worstP.split(',').map(Number))+' kg.',deck:a.worstP});
+  if(a.maxU>0)ev.push({f:1/a.maxU,type:'mem',msg:memMsg(st,a.worst,a.N[a.worst]/a.maxU)});
+  if(a.maxP>0)ev.push({f:1/a.maxP,type:'plank',msg:'Si spezza la '+DECK[st.deck[a.worstP]].n.toLowerCase()+' (portata '+DECK[st.deck[a.worstP]].cap+' kg) sotto '+Math.round(deckLoadKg(M,...a.worstP.split(',').map(Number))/a.maxP)+' kg.',deck:a.worstP});
   ev.sort((x,y)=>x.f-y.f);
   return {a,ev:ev[0]||null};
 }
@@ -359,6 +365,14 @@ const MISSIONS=[
  {t:'La palazzina',p:'Facciata di 8 metri',C:5,L:4,req:[...lv(2,0,4),...lv(4,0,4)],load:300,wind:260,pallet:null,ng:[],budget:1450,
   hint:'Due impalcati di lavoro e vento forte. Le diagonali in basso prendono tutta la spinta: usa il doppio giunto FAV3 dove serve, senza sprecare budget.'}
 ];
+const HOUSES=[
+ {id:'villetta',n:'Villetta',C:4,L:2,col:0xf0e2c8,h:7.5,roof:'capanna',win:'persiane'},
+ {id:'palazzina',n:'Palazzina',C:5,L:4,col:0xe8c47c,h:12,roof:'capanna',win:'persiane'},
+ {id:'condominio',n:'Condominio moderno',C:7,L:6,col:0xdedcd8,h:16,roof:'piano',win:'nastro'},
+ {id:'capannone',n:'Capannone',C:6,L:3,col:0xb9c0c6,h:8,roof:'lamiera',win:'industriale'},
+ {id:'centro',n:'Casa del centro storico',C:3,L:3,col:0xd9a090,h:10,roof:'capanna',win:'persiane'}];
+const TLIM=[90,150,180,210,300];
+const CRASH={t:'Fino al crollo',p:'Fai reggere il carico più alto',C:4,L:3,req:lv(3,0,3),load:300,wind:220,pallet:null,ng:[],budget:900,crash:true,key:'crash'};
 const store={get(k,d){try{const v=localStorage.getItem('vp1_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('vp1_'+k,JSON.stringify(v))}catch(e){}}};
 const eur=n=>'€'+n.toLocaleString('it-IT');
 
@@ -400,7 +414,7 @@ const MAT={
  wood:std({map:TX.wood,roughness:.8}),steel:std({map:TX.steel,metalness:.5,roughness:.5}),brick:std({map:TX.brick,roughness:.9}),
  dark:std({color:0x3b4247,metalness:.4,roughness:.5}),plaster:std({map:TX.plaster,roughness:.95}),win:std({color:0x33414d,metalness:.3,roughness:.25}),
  frame:std({color:0xf5f1ea,roughness:.7}),cornice:std({color:0xb96b44,roughness:.8}),soil:std({map:TX.soil,roughness:1}),conc:std({map:TX.conc,roughness:.95}),
- hazard:std({map:TX.hazard,roughness:.8}),stone:std({color:0xd9d2c4,roughness:.9}),shut:std({color:0x3f6b4a,roughness:.7}),
+ hazard:std({map:TX.hazard,roughness:.8}),lamiera:std({map:ctex(64,64,(g,w,h)=>{g.fillStyle='#aeb5bb';g.fillRect(0,0,w,h);for(let x=0;x<w;x+=16){g.fillStyle='#8f969c';g.fillRect(x,0,4,h);g.fillStyle='#cdd2d6';g.fillRect(x+7,0,3,h)}},[24,3]),metalness:.5,roughness:.45,side:THREE.DoubleSide}),stone:std({color:0xd9d2c4,roughness:.9}),shut:std({color:0x3f6b4a,roughness:.7}),
  tiles:std({map:ctex(256,256,(g,w,h)=>{g.fillStyle='#a9482c';g.fillRect(0,0,w,h);for(let r=0;r<8;r++)for(let c=0;c<8;c++){const x=c*32+(r%2)*16,y=r*32;const gr=g.createLinearGradient(x,0,x+32,0);gr.addColorStop(0,'#8e3a22');gr.addColorStop(.5,`hsl(${rnd(10,18)},55%,${rnd(42,50)}%)`);gr.addColorStop(1,'#7c321d');g.fillStyle=gr;g.fillRect(x+1,y,30,30);g.fillStyle='rgba(0,0,0,.25)';g.fillRect(x,y+28,32,4)}},[6,3]),roughness:.85,side:THREE.DoubleSide}),
  lattice:std({map:ctex(64,64,(g,w,h)=>{g.clearRect(0,0,w,h);g.strokeStyle='#f2c230';g.lineWidth=6;g.strokeRect(3,3,w-6,h-6);g.lineWidth=4;g.beginPath();g.moveTo(0,0);g.lineTo(w,h);g.stroke()},[1,14]),alphaTest:.5,side:THREE.DoubleSide,roughness:.6}),
  fence:std({map:ctex(128,64,(g,w,h)=>{g.clearRect(0,0,w,h);g.strokeStyle='#c7ccd1';g.lineWidth=2;for(let x=2;x<w;x+=8){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}for(let y=2;y<h;y+=16){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}},[1,1]),alphaTest:.4,side:THREE.DoubleSide,metalness:.4,roughness:.5}),
@@ -433,14 +447,17 @@ function buildEnv(){
  const gr=new THREE.Mesh(new THREE.PlaneGeometry(220,220),MAT.soil);gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;env.add(gr);
  env.add(box(MAT.conc,220,.08,2.6,0,.04,1.3));
  const fw=M.photo?M.fw:0,fh=M.photo?M.fw*M.ar:0;
- const BW=Math.max(W+9,fw+4),BH=Math.max(H+4.5,9,fh+1);
+ const HS=M.house||null;MAT.plaster.map=HS?null:TX.plaster;MAT.plaster.color.setHex(HS?HS.col:0xffffff);MAT.plaster.needsUpdate=true;
+ const BW=Math.max(W+9,fw+4),BH=Math.max(H+4.5,9,fh+1,HS?HS.h:0);
  env.add(box(MAT.plaster,BW,BH,10,0,BH/2,-5));
  env.add(box(MAT.cornice,BW+.6,.45,10.6,0,BH+.2,-5));
  const ng=M.ng.length?[gx(Math.min(...M.ng)-1)+.15,gx(Math.max(...M.ng)+1)-.15]:null;
  if(M.photo){const tx=new THREE.TextureLoader().load(M.photo);tx.encoding=THREE.sRGBEncoding;tx.anisotropy=4;
   const pm=new THREE.Mesh(new THREE.PlaneGeometry(fw,fh),new THREE.MeshStandardMaterial({map:tx,roughness:.9}));pm.position.set(0,fh/2,.05);pm.receiveShadow=true;env.add(pm);
   env.add(box(MAT.dark,fw+.16,.08,.08,0,fh+.04,.06,false));for(const o of [-1,1])env.add(box(MAT.dark,.08,fh,.08,o*(fw/2+.04),fh/2,.06,false))}
- for(let fy=1.2;fy<BH-2;fy+=3)for(let wx=-BW/2+1.6;wx<BW/2-1;wx+=2.6){
+ if(HS&&HS.win=='nastro'){for(let fy=1.1;fy<BH-2;fy+=3){env.add(box(MAT.win,BW-2.4,1.3,.06,0,fy+.8,.03,false));for(let x=-BW/2+1.2;x<=BW/2-1.2;x+=1.6)env.add(box(MAT.frame,.06,1.3,.08,x,fy+.8,.04,false));env.add(box(MAT.frame,BW-2.2,.12,.16,0,fy+.1,.06,false))}}
+ else if(HS&&HS.win=='industriale'){for(let x=-BW/2+1.4;x<BW/2-1;x+=2.2)env.add(box(MAT.win,1.8,.9,.06,x+.9,BH-1.6,.03,false));env.add(box(MAT.dark,3.4,3.6,.1,BW/2-2.6,1.8,.03,false));for(let y=.5;y<3.6;y+=.45)env.add(box(MAT.frame,3.3,.04,.12,BW/2-2.6,y,.05,false))}
+ else for(let fy=1.2;fy<BH-2;fy+=3)for(let wx=-BW/2+1.6;wx<BW/2-1;wx+=2.6){
   if(M.photo&&Math.abs(wx+.55)<fw/2+.8&&fy<fh+.2)continue;
   if(ng&&fy<2&&wx>ng[0]-1.2&&wx<ng[1]+.2)continue;
   const cx=wx+.55,cy=fy+.8;env.add(box(MAT.frame,1.3,1.65,.06,cx,cy,.02,false));env.add(box(MAT.win,1.05,1.4,.08,cx,cy,.03,false));
@@ -501,7 +518,10 @@ function decor(W,H,BW,BH){
  const dp=new THREE.Mesh(cylG,MAT.dark);setCyl(dp,BW/2-.3,0,.12,BW/2-.3,BH,.12,.05);env.add(dp);
  const sh=new THREE.Shape();sh.moveTo(-.6,0);sh.lineTo(10.6,0);sh.lineTo(5,3.2);sh.lineTo(-.6,0);
  const rg=new THREE.ExtrudeGeometry(sh,{depth:BW+1,bevelEnabled:false});rg.rotateY(-Math.PI/2);
- const roof=new THREE.Mesh(rg,MAT.tiles);roof.position.set(-(BW+1)/2,BH+.4,0);roof.castShadow=true;env.add(roof);
+ const HS=M.house||null;
+ if(HS&&HS.roof=='piano'){env.add(box(MAT.conc,BW+.2,.3,10.2,0,BH+.55,-5));for(const [w,d,x,z] of [[BW+.4,.25,0,.12],[BW+.4,.25,0,-10.1],[.25,10.2,-BW/2-.08,-5],[.25,10.2,BW/2+.08,-5]])env.add(box(MAT.plaster,w,.9,d,x,BH+.85,z))}
+ else if(HS&&HS.roof=='lamiera'){const s2=new THREE.Shape();s2.moveTo(-.6,0);s2.lineTo(10.6,0);s2.lineTo(5,1.6);s2.lineTo(-.6,0);const g2=new THREE.ExtrudeGeometry(s2,{depth:BW+1,bevelEnabled:false});g2.rotateY(-Math.PI/2);const r2=new THREE.Mesh(g2,MAT.lamiera);r2.position.set(-(BW+1)/2,BH+.4,0);r2.castShadow=true;env.add(r2)}
+ else{const roof=new THREE.Mesh(rg,MAT.tiles);roof.position.set(-(BW+1)/2,BH+.4,0);roof.castShadow=true;env.add(roof)}
  // case vicine
  const nb=[[-1,0xe6c27a,BH-1.5],[1,0xd99a8c,BH+2.5]];
  for(const [o,col,h] of nb){const w=11,x=o*(BW/2+w/2+.3),m=std({color:col,roughness:.95});env.add(box(m,w,h,10,x,h/2,-5.6));
@@ -786,7 +806,8 @@ function hud(){
  document.querySelectorAll('.tl').forEach(b=>b.classList.toggle('on',b.dataset.t==tool));
  $('#tinfo').innerHTML=INFO[tool];
  const c=costOf(st);
- if(M.free){$('#costT').textContent='Preventivo '+eur(c);$('#costBar').style.width='0';$('#cost').classList.remove('over');$('#cost i').hidden=true}
+ if(M.timed){$('#cost i').hidden=false;const t=Math.max(0,Math.ceil(M.ti));$('#costT').textContent='Tempo '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0')+' · '+eur(c)+' / '+eur(M.budget);$('#costBar').style.width=Math.min(100,c/M.budget*100)+'%';$('#cost').classList.toggle('over',c>M.budget||t<=15)}
+ else if(M.free){$('#costT').textContent=(M.creative?'Materiale ':'Preventivo ')+eur(c);$('#costBar').style.width='0';$('#cost').classList.remove('over');$('#cost i').hidden=true}
  else{$('#cost i').hidden=false;$('#costT').textContent=eur(c)+' / '+eur(M.budget);$('#costBar').style.width=Math.min(100,c/M.budget*100)+'%';$('#cost').classList.toggle('over',c>M.budget)}
  for(const g of ghosts)g.visible=!(g.userData.k in st.deck);
 }
@@ -803,20 +824,61 @@ $('#bSave').onclick=()=>{if(mode=='build')saveDlg()};
 const gearPath=(()=>{let d='';const n=12,R1=21,R2=17;for(let i=0;i<n*2;i++){const a0=i/(n*2)*Math.PI*2,a1=(i+1)/(n*2)*Math.PI*2,r=i%2?R2:R1;d+=(i?'L':'M')+(24+r*Math.cos(a0)).toFixed(1)+' '+(24+r*Math.sin(a0)).toFixed(1)+'L'+(24+r*Math.cos(a1)).toFixed(1)+' '+(24+r*Math.sin(a1)).toFixed(1)}return d+'Z'})();
 const gear=t=>`<svg viewBox="0 0 48 48"><path d="${gearPath}" fill="#dcb840" stroke="#111" stroke-width="2"/><circle cx="24" cy="24" r="12.5" fill="#fff" stroke="#111" stroke-width="2"/><text x="24" y="29.5" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="16" fill="#111">${t}</text></svg>`;
 function stars(n){return '<i>'+'★'.repeat(n)+'</i>'+'★'.repeat(3-n)}
+function modeCard(id,icon,t,sub,dark){return `<button class="mi${dark?' foto':''}" data-i="${id}"><span class="n">${icon}</span><span><b>${t}</b><small>${sub}</small></span><span class="st"></span></button>`}
+const ICO={
+ clock:'<svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="18" fill="#dcb840" stroke="#111" stroke-width="2.5"/><rect x="20" y="3" width="8" height="5" rx="1.5" fill="#111"/><path d="M24 26V14M24 26l8 5" stroke="#111" stroke-width="3.5" stroke-linecap="round"/></svg>',
+ house:'<svg viewBox="0 0 48 48"><path d="M6 24L24 8l18 16" fill="none" stroke="#dcb840" stroke-width="4" stroke-linejoin="round"/><rect x="11" y="22" width="26" height="20" fill="#dcb840" stroke="#111" stroke-width="2"/><rect x="20" y="30" width="8" height="12" fill="#111"/><path d="M4 42h40" stroke="#dcb840" stroke-width="3"/></svg>',
+ cam:'<svg viewBox="0 0 32 32" width="34" height="34"><rect x="3" y="9" width="26" height="18" rx="3" fill="#dcb840"/><rect x="11" y="5" width="10" height="6" rx="2" fill="#dcb840"/><circle cx="16" cy="18" r="6" fill="#1b2126"/><circle cx="16" cy="18" r="3" fill="#fff"/></svg>',
+ folder:'<svg viewBox="0 0 32 32" width="34" height="34"><path d="M4 8h9l3 3h12v15H4z" fill="#dcb840"/><path d="M9 17h14M9 21h9" stroke="#1b2126" stroke-width="2.4"/></svg>'};
 function showMenu(){
  mode='menu';$('#menu').hidden=false;$('#top').hidden=$('#bot').hidden=$('#meter').hidden=$('#modal').hidden=true;
- $('#mlist').innerHTML=`<h2 class="sec">Il tuo lavoro</h2><button class="mi foto" data-i="foto"><span class="n"><svg viewBox="0 0 32 32" width="34" height="34"><rect x="3" y="9" width="26" height="18" rx="3" fill="#dcb840"/><rect x="11" y="5" width="10" height="6" rx="2" fill="#dcb840"/><circle cx="16" cy="18" r="6" fill="#1b2126"/><circle cx="16" cy="18" r="3" fill="#fff"/></svg></span><span><b>Il tuo cantiere</b><small>Fotografa una facciata vera e progetta il ponteggio</small></span><span class="st"></span></button>`+`<button class="mi foto" data-i="proj"><span class="n"><svg viewBox="0 0 32 32" width="34" height="34"><path d="M4 8h9l3 3h12v15H4z" fill="#dcb840"/><path d="M9 17h14M9 21h9" stroke="#1b2126" stroke-width="2.4"/></svg></span><span><b>I miei progetti</b><small>Apri, duplica e modifica i progetti salvati</small></span><span class="st"></span></button>`+`<h2 class="sec">Missioni</h2>`+MISSIONS.map((m,i)=>{const b=store.get('b'+i,null);return `<button class="mi" data-i="${i}"><span class="n">${gear(i+1)}</span><span><b>${m.t}</b><small>${m.p} · budget ${eur(m.budget)}${b?' · record '+eur(b.c):''}</small></span><span class="st">${stars(b?b.s:0)}</span></button>`}).join('')+`<h2 class="sec">Prodotti</h2><button class="mi" data-i="cat"><span class="n">${gear('FA')}</span><span><b>Catalogo Villalta</b><small>Tutti i prodotti, con quelli che trovi nel gioco</small></span><span class="st"></span></button>`;
+ const sc=MISSIONS.reduce((a,m,i)=>a+((store.get('b'+i,null)||{}).s||0),0),st2=MISSIONS.reduce((a,m,i)=>a+((store.get('bt'+i,null)||{}).s||0),0),rec=store.get('crash',0);
+ $('#mlist').innerHTML=`<h2 class="sec">Gioca</h2>`
+  +modeCard('car',gear('1–5'),'Carriera',`5 missioni con budget · stelle ${sc}/15`)
+  +modeCard('tempo',ICO.clock,'Contro il tempo',`Le missioni con il cronometro · stelle ${st2}/15`)
+  +modeCard('crash',gear('kg'),'Fino al crollo',rec?`Record: ${rec}% del carico · budget €900`:'Fai reggere il carico più alto con €900')
+  +modeCard('crea',ICO.house,'Cantiere libero','Scegli la casa: niente prezzi, tutto il materiale che vuoi',true)
+  +`<h2 class="sec">Il tuo lavoro</h2>`+modeCard('foto',ICO.cam,'Il tuo cantiere','Fotografa una facciata vera e progetta il ponteggio',true)
+  +modeCard('proj',ICO.folder,'I miei progetti','Apri, duplica e modifica i progetti salvati',true)
+  +`<h2 class="sec">Prodotti</h2>`+modeCard('cat',gear('FA'),'Catalogo Villalta','Tutti i prodotti, con quelli che trovi nel gioco');
 }
-$('#mlist').addEventListener('click',e=>{const b=e.target.closest('.mi');if(!b)return;if(b.dataset.i=='foto')photoSetup();else if(b.dataset.i=='proj')projList();else if(b.dataset.i=='cat')catalog();else load(+b.dataset.i)});
+function missionList(kind){
+ modal(`<h2>${kind=='t'?'Contro il tempo':'Carriera'}</h2><p class="sub">${kind=='t'?'Costruisci e supera la prova prima che scada il tempo. Più tempo avanza, più stelle.':'Supera la prova di carico restando nel budget.'}</p><div class="mlst">`+MISSIONS.map((m,i)=>{const b=store.get((kind=='t'?'bt':'b')+i,null);
+  return `<button class="mi" data-m="${kind}:${i}"><span class="n">${gear(i+1)}</span><span><b>${m.t}</b><small>${m.p} · ${kind=='t'?'tempo '+Math.floor(TLIM[i]/60)+':'+String(TLIM[i]%60).padStart(2,'0')+' · ':''}budget ${eur(m.budget)}</small></span><span class="st">${stars(b?b.s:0)}</span></button>`}).join('')+`</div><div class="btns"><button data-a="x">Chiudi</button></div>`)}
+let cSel='villetta';
+function creativeSetup(){const h=HOUSES.find(x=>x.id==cSel)||HOUSES[0],ps=store.get('cset',{});
+ modal(`<h2>Cantiere libero</h2><p class="sub">Scegli la casa e le misure. Niente prezzi: puoi usare tutto il materiale che vuoi.</p>
+  <div class="hs">${HOUSES.map(x=>`<button class="hc${x.id==cSel?' on':''}" data-h="${x.id}">${houseSvg(x)}<b>${x.n}</b></button>`).join('')}</div>
+  <label class="rg">Larghezza: <b id="vcC"></b><input type="range" id="cC" min="1" max="8" step="1" value="${h.C}"></label>
+  <label class="rg">Altezza: <b id="vcL"></b><input type="range" id="cL" min="1" max="6" step="1" value="${h.L}"></label>
+  <label class="rg">Carico sulle tavole: <select id="cLoad"><option value="150">150 kg per campata</option><option value="200">200 kg</option><option value="300">300 kg</option><option value="450">450 kg</option></select></label>
+  <label class="rg">Vento: <select id="cWind"><option value="120">debole</option><option value="200">moderato</option><option value="260">forte</option></select></label>
+  <label class="rg ck"><input type="checkbox" id="cNg"> Passo carraio al centro (niente appoggi a terra)</label>
+  ${finSel()}<div class="btns"><button data-a="x">Indietro</button><button class="go" data-a="cgo">Costruisci</button></div>`);
+ $('#cLoad').value=ps.load||200;$('#cWind').value=ps.wind||200;
+ const upd=()=>{$('#vcC').textContent=$('#cC').value+' campate ('+(($('#cC').value*1.8).toFixed(1).replace('.',','))+' m)';$('#vcL').textContent=$('#cL').value*2+' m ('+$('#cL').value+' livelli)'};$('#cC').oninput=$('#cL').oninput=upd;upd()}
+function houseSvg(h){const c='#'+h.col.toString(16).padStart(6,'0'),roof=h.roof=='piano'?'<rect x="6" y="12" width="48" height="4" fill="#9a9a9a"/>':h.roof=='lamiera'?'<path d="M4 18L30 9l26 9z" fill="#a9b0b6"/>':'<path d="M4 18L30 4l26 14z" fill="#a9482c"/>';
+ const win=h.win=='nastro'?'<rect x="10" y="22" width="40" height="5" fill="#33414d"/><rect x="10" y="31" width="40" height="5" fill="#33414d"/>':h.win=='industriale'?'<rect x="10" y="21" width="40" height="4" fill="#33414d"/><rect x="36" y="30" width="12" height="12" fill="#3b4247"/>':'<rect x="12" y="22" width="8" height="7" fill="#33414d"/><rect x="26" y="22" width="8" height="7" fill="#33414d"/><rect x="40" y="22" width="8" height="7" fill="#33414d"/><rect x="26" y="33" width="8" height="9" fill="#3b4247"/>';
+ return `<svg viewBox="0 0 60 44"><rect x="6" y="16" width="48" height="27" fill="${c}" stroke="#111" stroke-width="1.5"/>${roof}${win}</svg>`}
+function creativeGo(){const h=HOUSES.find(x=>x.id==cSel)||HOUSES[0];const C=+$('#cC').value,L=+$('#cL').value,ld=+$('#cLoad').value,wind=+$('#cWind').value,ngOn=$('#cNg').checked&&C>=3;
+ store.set('cset',{load:ld,wind});$('#modal').hidden=true;
+ load(0,mkCreative({house:h.id,C,L,load:ld,wind,ng:ngOn}),emptyState())}
+function mkCreative(o){const h=HOUSES.find(x=>x.id==o.house)||HOUSES[0],C=+o.C,L=+o.L;const ng=o.ng?(C>=5?[Math.floor(C/2),Math.floor(C/2)+1]:[Math.floor(C/2)]):[];
+ return {t:'Cantiere libero',p:h.n,C,L,req:[],allDecks:true,load:+o.load,wind:+o.wind,pallet:null,ng,budget:Infinity,free:true,creative:true,house:h,setup:{house:h.id,C,L,load:+o.load,wind:+o.wind,ng:!!o.ng},key:'crea'}}
+function loadTimed(i){const m=MISSIONS[i];load(i,Object.assign({},m,{timed:true,idx:i,timer:TLIM[i],ti:TLIM[i],key:'t'+i}),emptyState())}
+$('#mlist').addEventListener('click',e=>{const b=e.target.closest('.mi');if(!b)return;const d=b.dataset.i;if(d=='foto')photoSetup();else if(d=='proj')projList();else if(d=='cat')catalog();else if(d=='car')missionList('c');else if(d=='tempo')missionList('t');else if(d=='crash')load(0,Object.assign({},CRASH));else if(d=='crea')creativeSetup();else load(+d)});
 function load(i,PM,stO,pj){
  if(!R){modal(`<h2>Il 3D non parte</h2><p class="sub">Questo browser non ha la grafica 3D (WebGL) attiva, quindi non si può costruire il ponteggio. Prova con Safari o Chrome aggiornati. Il catalogo e i progetti funzionano lo stesso.</p><div class="btns"><button class="go" data-a="x">Ok</button></div>`);return}
- mi=PM?'foto':i;M=PM||MISSIONS[i];curPj=pj?{id:pj.id,name:pj.name,created:pj.created}:null;st=stO?JSON.parse(JSON.stringify(stO)):(store.get('d'+mi,null)||emptyState());hist=[];sel=null;lastFail=null;tool='tube';
+ mi=PM?(PM.key||'foto'):i;M=PM||MISSIONS[i];curPj=pj?{id:pj.id,name:pj.name,created:pj.created}:null;st=stO?JSON.parse(JSON.stringify(stO)):(store.get('d'+mi,null)||emptyState());hist=[];sel=null;lastFail=null;tool='tube';
  buildEnv();rebuild();frameCam();updSel();
- $('#menu').hidden=true;$('#top').hidden=$('#bot').hidden=false;$('#mName').textContent=pj?pj.name:PM?M.t:(i+1)+'. '+M.t;
+ $('#menu').hidden=true;$('#top').hidden=$('#bot').hidden=false;$('#mName').textContent=pj?pj.name:M.timed?(i+1)+'. '+M.t:PM?(M.creative?M.t+' · '+M.p:M.t):(i+1)+'. '+M.t;$('#bSave').hidden=!!(M.timed||M.crash);
  mode='build';hud();if(pj)toast('Progetto aperto: puoi modificarlo e salvarlo.');else brief();
 }
 function reqText(){const by={};for(const [i,j] of M.req)(by[j]=by[j]||[]).push(i+1);return Object.keys(by).map(j=>`livello ${j} (${j*2} m), campate ${Math.min(...by[j])}–${Math.max(...by[j])}`).join(' e ')}
 function brief(){
+ if(M.creative){modal(`<h2>Cantiere libero</h2><p class="sub">${M.p} · ${M.C} campate, alto ${M.L*2} m</p><ul><li><b>Niente budget:</b> usa tutto il materiale che vuoi</li><li><b>Carico:</b> ${M.load} kg su ogni tavola che posi · <b>vento</b> ${M.wind<150?'debole':M.wind<230?'moderato':'forte'}</li>${M.ng.length?'<li><b>Passo carraio</b> al centro: lì niente appoggi a terra</li>':''}</ul><p class="hint">Costruisci come vuoi. La prova di carico è facoltativa: se regge, ricevi la distinta dei materiali. Puoi salvare il progetto.</p><p class="ctl">Un dito: gira la vista. Due dita: zoom dove le metti e spostamento.</p>${finSel()}<div class="btns"><button class="go" data-a="close">Al lavoro</button></div>`);return}
+ if(M.crash){const rec=store.get('crash',0);modal(`<h2>Fino al crollo</h2><p class="sub">Budget ${eur(M.budget)} · ${M.C} campate, alto ${M.L*2} m</p><ul><li><b>Impalcato:</b> ${reqText()} (in giallo)</li><li><b>La prova non si ferma al 100%:</b> il carico sale finché qualcosa cede</li><li><b>Record:</b> ${rec?rec+'%':'nessuno'}</li></ul><p class="hint">Spendi bene i ${eur(M.budget)}: diagonali e doppi giunti dove la spinta è più forte, tavole metalliche se servono.</p>${finSel()}<div class="btns"><button class="go" data-a="close">Al lavoro</button></div>`);return}
+ if(M.timed){modal(`<h2>${M.t}</h2><p class="sub">Contro il tempo · ${Math.floor(M.timer/60)}:${String(M.timer%60).padStart(2,'0')} · budget ${eur(M.budget)}</p><ul><li><b>Impalcato di lavoro:</b> ${reqText()} (in giallo)</li><li><b>Carico:</b> ${M.load} kg per campata${M.pallet?' + bancale da '+M.pallet.kg+' kg':''}</li></ul><p class="hint">${M.hint}</p><p class="ctl">Il tempo parte quando chiudi questa finestra e si ferma durante la prova.</p><div class="btns"><button class="go" data-a="close">Via!</button></div>`);return}
  if(M.free){modal(`<h2>${M.t}</h2><p class="sub">Dalla tua foto · facciata di ${M.fw.toLocaleString('it-IT')} m</p><ul><li><b>Ponteggio:</b> ${M.C} campate da 1,80 m, alto ${M.L*2} m</li><li><b>Impalcato di lavoro:</b> ${reqText()} (in giallo)</li><li><b>Carico di lavoro:</b> ${M.load} kg per campata · <b>vento</b> ${M.wind<150?'debole':M.wind<230?'moderato':'forte'}</li></ul><p class="hint">Monta il ponteggio sulla tua facciata: montanti, correnti, diagonali, tavole e ancoraggi. Nessun budget: alla fine della prova ricevi la distinta dei materiali Villalta.</p><p class="ctl">Un dito: gira la vista. Due dita: zoom dove le metti e spostamento. La foto resta sul tuo telefono.</p>${finSel()}<div class="btns"><button data-a="photo">Cambia foto</button><button class="go" data-a="close">Al lavoro</button></div>`);return}
  const w=M.wind<150?'debole':M.wind<230?'moderato':'forte';
  modal(`<h2>${M.t}</h2><p class="sub">${M.p}</p><ul>
@@ -831,13 +893,17 @@ function brief(){
 function modal(h){$('#mcard').innerHTML=h;$('#modal').hidden=false}
 $('#mcard').addEventListener('change',e=>{if(e.target.id=='fin'){fin=e.target.value;store.set('fin',fin);applyFin();if(M)rebuild()}});
 $('#mcard').addEventListener('submit',e=>{e.preventDefault();if(e.target.id=='svF')doSave(curPj?curPj.id:null);if(e.target.id=='prF')priceSave()});
-$('#mcard').addEventListener('click',e=>{const pb=e.target.closest('[data-p]');if(pb){pjAct(pb.dataset.p,pb.closest('.pj').dataset.id,pb);return}
- const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a=='svnew'){doSave(null);return}if(a=='predit'){priceForm(CAT[curCat]);return}if(a=='prdel'){priceDel();return}
+$('#mcard').addEventListener('click',e=>{const mb=e.target.closest('[data-m]');if(mb){const [k,n]=mb.dataset.m.split(':');$('#modal').hidden=true;if(k=='t')loadTimed(+n);else load(+n);return}
+ const hb=e.target.closest('[data-h]');if(hb){cSel=hb.dataset.h;const h=HOUSES.find(x=>x.id==cSel);document.querySelectorAll('.hc').forEach(x=>x.classList.toggle('on',x===hb));$('#cC').value=h.C;$('#cL').value=h.L;$('#cC').oninput();return}
+ const pb=e.target.closest('[data-p]');if(pb){pjAct(pb.dataset.p,pb.closest('.pj').dataset.id,pb);return}
+ const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a=='svnew'){doSave(null);return}if(a=='cgo'){creativeGo();return}if(a=='save'){backToBuild();saveDlg();return}if(a=='predit'){priceForm(CAT[curCat]);return}if(a=='prdel'){priceDel();return}
  if(a=='copy'){const t=bomText();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copiata'},()=>{const ta=$('#bomTxt');if(ta){ta.hidden=false;ta.select()}b.textContent='Seleziona e copia'});return}
  if(a=='pgo'){photoGo();return}
  if(!a)return;
  $('#modal').hidden=true;
  if(a=='photo')photoSetup();
+ if(a=='retry'){if(M.timed)loadTimed(M.idx)}
+ if(a=='tnext'){if(M.idx<MISSIONS.length-1)loadTimed(M.idx+1);else showMenu()}
  if(a=='edit')backToBuild();if(a=='next'){if(M.free)showMenu();else if(mi<MISSIONS.length-1)load(mi+1);else showMenu()}if(a=='menu')showMenu()});
 
 // ---------- prova di carico ----------
@@ -847,6 +913,7 @@ function startTest(){
  if(!Object.keys(st.mem).length){toast('Prima costruisci il ponteggio.');return}
  const miss=M.req.filter(([i,j])=>!((i+','+j) in st.deck));
  if(miss.length){toast('Mancano '+miss.length+' tavole sugli impalcati gialli.');return}
+ if(M.crash&&costOf(st)>M.budget){toast('Sei sopra il budget di '+eur(M.budget)+': togli qualcosa.');return}
  plan=testPlan(st,M);plan.fail=plan.ev?plan.ev.f:Infinity;
  sel=null;updSel();ovl.visible=false;$('#bot').classList.add('lock');$('#meter').hidden=false;
  te=0;hold=0;sim=tip=brk=null;mode='test';
@@ -856,7 +923,7 @@ function collapse(){
  if(ev.type=='tip'){tip={th:0,om:0,h:Math.max(2,M.L*LVL)}}
  else if(ev.type=='plank'){const d=VM.decks.find(d=>d.k==ev.deck);if(d)brk={d,t:0,vy:0,y:0}}
  else{
-  const cas=ev.type=='mem'?cascade(st,M):{broken:[],mech:true};
+  const cas=ev.type=='mem'?cascade(st,M,Math.max(1,ev.f)*1.0005):{broken:[],mech:true};
   if(ev.type=='mem'){lastFail=plan.a.worst}
   startSim(cas.broken,cas.mech);
  }
@@ -886,11 +953,12 @@ function simStep(){
  }
 }
 function tick(dt,time){
+ if(mode=='build'&&M.timed&&$('#modal').hidden){const prev=Math.ceil(M.ti);M.ti-=dt;if(Math.ceil(M.ti)!=prev)hud();if(M.ti<=0){M.ti=0;mode='result';modal(`<h2>Tempo scaduto!</h2><p class="sub">Il cantiere non è pronto in tempo. Riprova: costruisci prima l’essenziale, poi rinforza.</p><div class="btns"><button data-a="menu">Menu</button><button class="go" data-a="retry">Riprova</button></div>`)}}
  if(mode=='build'){const o=.25+.15*Math.sin(time*3);for(const g of ghosts)g.material.opacity=o;if(sel)selMesh.scale.setScalar(.15+.03*Math.sin(time*6))}
  if(mode=='test'){
-  te+=dt;let f=Math.min(1,te/3.6);
-  if(f>=plan.fail){f=plan.fail;setLoad(f);colorMembers(f);meter(f);collapse()}
-  else{setLoad(f);colorMembers(f);meter(f);if(f>=1){hold+=dt;if(hold>1.3)result(true)}}
+  te+=dt;let f=M.crash?(te<3.6?te/3.6:1+(te-3.6)*.45):Math.min(1,te/3.6);const lim=M.crash?Math.min(plan.fail,8):plan.fail;
+  if(f>=lim){f=lim;setLoad(f);colorMembers(f);meter(f);if(plan.ev&&lim==plan.fail)collapse();else result(true)}
+  else{setLoad(f);colorMembers(f);meter(f);if(!M.crash&&f>=1){hold+=dt;if(hold>1.3)result(true)}}
  }else if(mode=='collapse'){
   tc+=dt;
   if(sim)simStep();
@@ -899,15 +967,23 @@ function tick(dt,time){
   place();if(tc>4.2)result(false);
  }
 }
-function meter(f){$('#mPct').textContent=Math.round(f*100)+'%';$('#mBar').style.left='calc('+(Math.min(1,plan.a.mech?0:plan.a.maxU*f)*100)+'% - 2px)'}
+function meter(f){$('#mPct').textContent=Math.round(f*100)+'%';$('#mPct').style.color=f>1?'#d8342a':'';$('#mBar').style.left='calc('+(Math.min(1,plan.a.mech?0:plan.a.maxU*f)*100)+'% - 2px)'}
 function result(ok){
  mode='result';const c=costOf(st),inB=c<=M.budget;
+ if(M.crash){const sc=Math.round(Math.min(ok?8:plan.ev.f,8)*100),rec=store.get('crash',0),nr=sc>rec;if(nr)store.set('crash',sc);
+  modal(`<h2>${ok?'Indistruttibile!':'Ha retto fino al '+sc+'%'}</h2><div class="kv"><div><small>Carico massimo</small><b>${sc}%</b></div><div><small>Record</small><b>${Math.max(sc,rec)}%</b></div><div><small>Costo</small><b>${eur(c)}</b></div><div><small>Budget</small><b>${eur(M.budget)}</b></div></div>
+   ${ok?'':`<div class="why">${plan.ev.msg}</div>`}<p class="sub">${nr?'Nuovo record!':'Rinforza il punto che ha ceduto e riprova.'}</p><div class="btns"><button data-a="menu">Menu</button><button class="go" data-a="edit">Rinforza e riprova</button></div>`);return}
+ if(M.timed){
+  if(ok&&inB){const r=M.ti/M.timer,s=r>=.5?3:r>=.25?2:1,b=store.get('bt'+M.idx,null);if(!b||s>b.s)store.set('bt'+M.idx,{s,c});const t=Math.ceil(M.ti);
+   modal(`<h2>Fatto in tempo!</h2><div class="big">${stars(s)}</div><div class="kv"><div><small>Tempo avanzato</small><b>${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}</b></div><div><small>Costo</small><b>${eur(c)} / ${eur(M.budget)}</b></div></div><p class="sub">${s<3?'Tre stelle se avanza almeno metà del tempo.':'Velocissimo!'}</p><div class="btns"><button data-a="retry">Riprova</button><button class="go" data-a="tnext">${M.idx<MISSIONS.length-1?'Prossima missione':'Menu'}</button></div>`)}
+  else{modal(`<h2>${ok?'Regge, ma costa troppo':'Crollo!'}</h2>${ok?`<p class="sub">Sei ${eur(c-M.budget)} sopra il budget.</p>`:`<div class="why">${plan.ev.msg}</div>`}<p class="sub">Il tempo continua: correggi e riprova la prova.</p><div class="btns"><button data-a="menu">Menu</button><button class="go" data-a="edit">Correggi</button></div>`)}
+  return}
  if(M.free){
   const rows=bom().map(([n,q])=>`<li><b>${q}</b> × ${n}</li>`).join('');
   modal(ok?`<h2>Collaudo superato!</h2><div class="kv"><div><small>Preventivo</small><b>${eur(c)}</b></div><div><small>Tubo più sollecitato</small><b>${Math.round(plan.a.maxU*100)}%</b></div></div>
    <p class="sub">Distinta materiali Villalta per il tuo ponteggio (due stilate, interna ed esterna):</p><ul>${rows}</ul>
    <textarea id="bomTxt" hidden readonly rows="6" style="width:100%;font:14px Barlow,sans-serif;margin-bottom:10px">${bomText()}</textarea>
-   <div class="btns"><button data-a="copy">Copia la distinta</button><button data-a="edit">Modifica</button><button class="go" data-a="menu">Missioni</button></div>`
+   <div class="btns"><button data-a="copy">Copia la distinta</button>${M.creative?'<button data-a="save">Salva il progetto</button>':''}<button data-a="edit">Modifica</button><button class="go" data-a="menu">Menu</button></div>`
    :`<h2>Crollo!</h2><div class="why">${plan.ev.msg}</div><p class="sub">Il carico è arrivato al ${Math.round(Math.min(1,plan.ev.f)*100)}% prima del cedimento.</p><div class="btns"><button data-a="menu">Missioni</button><button class="go" data-a="edit">Ripara il ponteggio</button></div>`);
   return;
  }
@@ -965,7 +1041,7 @@ function bom(){
   ['Giunti ortogonali FAV3',gOrt],['Giunti girevoli FAV3',gGir],['Spinotti di giunzione',spin],['Basette regolabili',bases*2],
   ['Tavole metalliche',ds],['Tavole da ponte in legno',dw],['Fermapiedi da 1,80 m',decks.length],['Parapetti di protezione da 1,80 m',decks.length*2],['Ancoraggi: gancio assiale e tubo di ancoraggio',ties]].filter(r=>r[1]>0);
 }
-function bomText(){return 'Distinta ponteggio Villalta – facciata '+M.fw+' m, '+M.C+' campate, h '+M.L*2+' m\n'+bom().map(([a,q])=>q+' × '+a).join('\n')+'\nPreventivo gioco: '+eur(costOf(st))}
+function bomText(){return 'Distinta ponteggio Villalta – '+(M.creative?'cantiere libero, '+M.p:'facciata '+M.fw+' m')+', '+M.C+' campate, h '+M.L*2+' m\n'+bom().map(([a,q])=>q+' × '+a).join('\n')+'\nPreventivo gioco: '+eur(costOf(st))}
 
 // ---------- catalogo ----------
 const CATS=['Ponteggi','Puntelli','Solai','Casseforme','Sicurezza','Attrezzatura','Macchine'];
@@ -1078,8 +1154,8 @@ PJ.init();
 function dataBlob(u){const [h,b]=u.split(','),bin=atob(b),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:(h.match(/data:([^;]+)/)||[])[1]||'image/jpeg'})}
 function shrink(src,max,q){return new Promise((ok,ko)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',q))};im.onerror=()=>ko(new Error('foto non leggibile'));im.src=src})}
 function saveDlg(){
- const def=curPj?curPj.name:(M.free?'Cantiere':M.t)+' – '+new Date().toLocaleDateString('it-IT');
- modal(`<h2>Salva il progetto</h2><p class="sub">${M.free?'Il tuo cantiere':esc(M.t)} · preventivo ${eur(costOf(st))}</p>
+ const def=curPj?curPj.name:(M.creative?'Cantiere libero · '+M.p:M.free?'Cantiere':M.t)+' – '+new Date().toLocaleDateString('it-IT');
+ modal(`<h2>Salva il progetto</h2><p class="sub">${M.creative?'Cantiere libero · '+esc(M.p):M.free?'Il tuo cantiere':esc(M.t)} · ${M.creative?'materiale':'preventivo'} ${eur(costOf(st))}</p>
   <form id="svF"><label class="rg">Nome del progetto (per esempio cliente e indirizzo)<input id="svN" maxlength="60" autocomplete="off" value="${esc(def)}"></label>
   <div class="btns"><button type="button" data-a="x">Annulla</button>${curPj?'<button type="button" data-a="svnew">Salva come nuovo</button><button class="go" type="submit">Aggiorna questo</button>':'<button class="go" type="submit">Salva</button>'}</div></form>
   <p class="ctl" id="svMsg">${PJ.db?'Si salva nel tuo account Claude: lo ritrovi anche da altri dispositivi.':'Si salva su questo dispositivo.'}</p>`);
@@ -1087,8 +1163,9 @@ function saveDlg(){
 async function doSave(id){
  const name=(($('#svN')||{}).value||'').trim()||'Progetto senza nome',msg=$('#svMsg');msg.textContent='Salvataggio…';
  try{await PJ.init();const now=Date.now();
-  const p={id:id||('p'+now.toString(36)+Math.random().toString(36).slice(2,7)),name,updated:now,created:(id&&curPj&&curPj.created)||now,kind:M.free?'foto':'missione',mi:M.free?-1:mi,st:JSON.stringify(st),fin,cost:costOf(st)};
-  if(M.free){p.setup={fw:M.fw,ar:M.ar,C:M.C,L:M.L,load:M.load,wind:M.wind};
+  const p={id:id||('p'+now.toString(36)+Math.random().toString(36).slice(2,7)),name,updated:now,created:(id&&curPj&&curPj.created)||now,kind:M.creative?'creativa':M.free?'foto':'missione',mi:M.free?-1:mi,st:JSON.stringify(st),fin,cost:costOf(st)};
+  if(M.creative)p.setup=M.setup;
+  else if(M.free){p.setup={fw:M.fw,ar:M.ar,C:M.C,L:M.L,load:M.load,wind:M.wind};
    if(M.photoId)p.photoId=M.photoId;
    else if(PJ.assets&&PJ.db){const r=await withTO(PJ.assets.upload(dataBlob(M.photo.startsWith('data:')?M.photo:await shrink(M.photo,1280,.85))),30000);p.photoId=r.id;M.photoId=r.id}
    else p.photoData=await shrink(M.photo,900,.72)}
@@ -1100,7 +1177,7 @@ async function projList(){
  let l;try{l=await withTO(PJ.list(),10000)}catch(e){$('#pjS').textContent='Non riesco a leggere i progetti adesso. Riprova tra poco.';return}
  l.sort((a,b)=>(+b.updated||0)-(+a.updated||0));PJL=l;
  $('#pjS').textContent=l.length?l.length+(l.length==1?' progetto':' progetti')+(PJ.db?' nel tuo account':' su questo dispositivo'):'Nessun progetto salvato. Apri una missione o «Il tuo cantiere» e tocca «Salva».';
- $('#pjL').innerHTML=l.map(p=>`<div class="pj" data-id="${esc(p.id)}"><div class="pjt"><b>${esc(p.name)}</b><small>${p.kind=='foto'?'Dal tuo cantiere'+(p.setup?' · '+esc(p.setup.C)+' campate, h '+esc(p.setup.L*2)+' m':''):esc((MISSIONS[p.mi]||{}).t||'Missione')} · ${eur(+p.cost||0)} · ${new Date(+p.updated||0).toLocaleDateString('it-IT')}</small></div>
+ $('#pjL').innerHTML=l.map(p=>`<div class="pj" data-id="${esc(p.id)}"><div class="pjt"><b>${esc(p.name)}</b><small>${p.kind=='creativa'?'Cantiere libero'+(p.setup?' · '+esc((HOUSES.find(h=>h.id==p.setup.house)||{}).n||'')+', '+esc(p.setup.C)+' campate':''):p.kind=='foto'?'Dal tuo cantiere'+(p.setup?' · '+esc(p.setup.C)+' campate, h '+esc(p.setup.L*2)+' m':''):esc((MISSIONS[p.mi]||{}).t||'Missione')} · ${eur(+p.cost||0)} · ${new Date(+p.updated||0).toLocaleDateString('it-IT')}</small></div>
   <div class="pjb"><button class="go" data-p="open">Apri</button><button data-p="dup">Duplica</button><button data-p="ren">Rinomina</button><button data-p="del">Elimina</button></div></div>`).join('');
 }
 async function pjAct(a,id,btn){
@@ -1119,6 +1196,7 @@ async function pjAct(a,id,btn){
 function openPj(p){
  let s;try{s=JSON.parse(p.st||'null')}catch(e){s=null}if(!s||!s.mem){toast('Questo progetto non si può aprire.');return}
  if(p.fin=='zinc'||p.fin=='ral'){fin=p.fin;applyFin()}
+ if(p.kind=='creativa'){const S=p.setup||{};if(!S.C){toast('Questo progetto non si può aprire.');return}load(0,mkCreative(S),s,p);return}
  if(p.kind=='foto'){const S=p.setup||{},src=p.photoId?'/_blob/'+encodeURIComponent(p.photoId):p.photoData;
   if(!src||!S.C){toast('Manca la foto di questo progetto.');return}
   load(0,{t:'Il tuo cantiere',p:'Dalla tua foto',C:+S.C,L:+S.L,req:lv(+S.L,0,S.C-1),load:+S.load,wind:+S.wind,pallet:null,ng:[],budget:Infinity,free:true,photo:src,photoId:p.photoId||null,fw:+S.fw,ar:+S.ar||.75},s,p)}
