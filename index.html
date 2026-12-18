@@ -687,15 +687,26 @@ addEventListener('resize',resize);resize();
 
 // ---------- input ----------
 const ptrs=new Map();let gest=null;
+const DMIN=2.2,DMAX=48,clampD=d=>Math.min(DMAX,Math.max(DMIN,d));
+const rc=new THREE.Raycaster(),pl=new THREE.Plane(new THREE.Vector3(0,0,1),-ZO),hitV=new THREE.Vector3();
+// punto del mondo sotto il dito: sul piano del ponteggio
+function worldAt(x,y){rc.setFromCamera({x:x/innerWidth*2-1,y:-(y/innerHeight)*2+1},cam);const h=rc.ray.intersectPlane(pl,hitV);return h&&hitV.distanceTo(cam.position)<200?hitV.clone():T.clone()}
+function clampT(){if(!M)return;const W=M.C*BAY/2+9,H=M.L*LVL+8;T.x=Math.max(-W,Math.min(W,T.x));T.y=Math.max(0,Math.min(H,T.y));T.z=Math.max(-3,Math.min(6,T.z))}
+function panBy(dx,dy,from,d){const k=2*d*Math.tan(22.5*Math.PI/180)/innerHeight,r=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,0),u=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,1);return from.clone().addScaledVector(r,-dx*k).addScaledVector(u,dy*k)}
+const two=()=>{const [a,b]=[...ptrs.values()];return {d:Math.hypot(a.x-b.x,a.y-b.y),mx:(a.x+b.x)/2,my:(a.y+b.y)/2}};
+cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:performance.now()});
- if(ptrs.size==2){const [a,b]=[...ptrs.values()];gest={pinch:Math.hypot(a.x-b.x,a.y-b.y),d0:dist,moved:true}}else gest={moved:false}});
+ if(ptrs.size==2){const g=two();gest={pinch:g.d,d0:dist,mx:g.mx,my:g.my,T0:T.clone(),P:worldAt(g.mx,g.my),moved:true}}
+ else gest={moved:false,pan:e.button==2||e.shiftKey,T0:T.clone()}});
 cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
- if(ptrs.size==2&&gest&&gest.pinch){const [a,b]=[...ptrs.values()];dist=Math.min(48,Math.max(5,gest.d0*gest.pinch/Math.max(20,Math.hypot(a.x-b.x,a.y-b.y))));return}
+ if(ptrs.size==2&&gest&&gest.pinch){const g=two();dist=clampD(gest.d0*gest.pinch/Math.max(20,g.d));
+  const z=1-dist/gest.d0,base=gest.T0.clone().add(gest.P.clone().sub(gest.T0).multiplyScalar(z));
+  T.copy(panBy(g.mx-gest.mx,g.my-gest.my,base,dist));clampT();return}
  if(Math.hypot(e.clientX-p.sx,e.clientY-p.sy)>9&&gest)gest.moved=true;
- if(gest&&gest.moved&&ptrs.size==1){yaw=Math.max(-1.25,Math.min(1.25,yaw-dx*.006));pitch=Math.max(.02,Math.min(1.25,pitch+dy*.005))}});
-const up=e=>{const p=ptrs.get(e.pointerId);ptrs.delete(e.pointerId);if(p&&gest&&!gest.moved&&ptrs.size==0&&performance.now()-p.t<600)tap(e.clientX,e.clientY);if(ptrs.size==0)gest=null};
+ if(gest&&gest.moved&&ptrs.size==1){if(gest.pan){T.copy(panBy(dx,dy,T,dist));clampT()}else{yaw=Math.max(-1.25,Math.min(1.25,yaw-dx*.006));pitch=Math.max(.02,Math.min(1.25,pitch+dy*.005))}}});
+const up=e=>{const p=ptrs.get(e.pointerId);ptrs.delete(e.pointerId);if(p&&gest&&!gest.moved&&ptrs.size==0&&performance.now()-p.t<600)tap(e.clientX,e.clientY);if(ptrs.size==0)gest=null;else if(ptrs.size==1)gest={moved:true}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);gest=null});
-cv.addEventListener('wheel',e=>{e.preventDefault();dist=Math.min(48,Math.max(5,dist*(1+Math.sign(e.deltaY)*.08)))},{passive:false});
+cv.addEventListener('wheel',e=>{e.preventDefault();const P=worldAt(e.clientX,e.clientY),d1=clampD(dist*(1+Math.sign(e.deltaY)*.1));T.add(P.sub(T).multiplyScalar(1-d1/dist));dist=d1;clampT()},{passive:false});
 
 const pv=new THREE.Vector3();
 function scr(x,y,z){pv.set(x,y,z).project(cam);return [(pv.x+1)/2*innerWidth,(1-pv.y)/2*innerHeight,pv.z]}
@@ -806,7 +817,7 @@ function load(i,PM,stO,pj){
 }
 function reqText(){const by={};for(const [i,j] of M.req)(by[j]=by[j]||[]).push(i+1);return Object.keys(by).map(j=>`livello ${j} (${j*2} m), campate ${Math.min(...by[j])}–${Math.max(...by[j])}`).join(' e ')}
 function brief(){
- if(M.free){modal(`<h2>${M.t}</h2><p class="sub">Dalla tua foto · facciata di ${M.fw.toLocaleString('it-IT')} m</p><ul><li><b>Ponteggio:</b> ${M.C} campate da 1,80 m, alto ${M.L*2} m</li><li><b>Impalcato di lavoro:</b> ${reqText()} (in giallo)</li><li><b>Carico di lavoro:</b> ${M.load} kg per campata · <b>vento</b> ${M.wind<150?'debole':M.wind<230?'moderato':'forte'}</li></ul><p class="hint">Monta il ponteggio sulla tua facciata: montanti, correnti, diagonali, tavole e ancoraggi. Nessun budget: alla fine della prova ricevi la distinta dei materiali Villalta.</p><p class="ctl">Trascina per girare la vista, pizzica per lo zoom. La foto resta sul tuo telefono.</p>${finSel()}<div class="btns"><button data-a="photo">Cambia foto</button><button class="go" data-a="close">Al lavoro</button></div>`);return}
+ if(M.free){modal(`<h2>${M.t}</h2><p class="sub">Dalla tua foto · facciata di ${M.fw.toLocaleString('it-IT')} m</p><ul><li><b>Ponteggio:</b> ${M.C} campate da 1,80 m, alto ${M.L*2} m</li><li><b>Impalcato di lavoro:</b> ${reqText()} (in giallo)</li><li><b>Carico di lavoro:</b> ${M.load} kg per campata · <b>vento</b> ${M.wind<150?'debole':M.wind<230?'moderato':'forte'}</li></ul><p class="hint">Monta il ponteggio sulla tua facciata: montanti, correnti, diagonali, tavole e ancoraggi. Nessun budget: alla fine della prova ricevi la distinta dei materiali Villalta.</p><p class="ctl">Un dito: gira la vista. Due dita: zoom dove le metti e spostamento. La foto resta sul tuo telefono.</p>${finSel()}<div class="btns"><button data-a="photo">Cambia foto</button><button class="go" data-a="close">Al lavoro</button></div>`);return}
  const w=M.wind<150?'debole':M.wind<230?'moderato':'forte';
  modal(`<h2>${M.t}</h2><p class="sub">${M.p}</p><ul>
   <li><b>Impalcato di lavoro:</b> ${reqText()} (in giallo)</li>
@@ -814,7 +825,7 @@ function brief(){
   ${M.pallet?`<li><b>Bancale di mattoni:</b> ${M.pallet.kg} kg sulla campata ${M.pallet.i+1}</li>`:''}
   ${M.ng.length?`<li><b>Passo carraio:</b> nessun appoggio a terra sotto le campate ${Math.min(...M.ng)}–${Math.max(...M.ng)+1}</li>`:''}
   <li><b>Vento:</b> ${w} · <b>Budget:</b> ${eur(M.budget)}</li></ul>
-  <p class="hint">${M.hint}</p><p class="ctl">Trascina per girare la vista, pizzica o usa la rotella per lo zoom.</p>
+  <p class="hint">${M.hint}</p><p class="ctl">Un dito: gira la vista. Due dita: zoom dove le metti e spostamento. «Vista» rimette tutto a posto.</p>
   ${finSel()}<div class="btns"><button class="go" data-a="close">Al lavoro</button></div>`);
 }
 function modal(h){$('#mcard').innerHTML=h;$('#modal').hidden=false}
